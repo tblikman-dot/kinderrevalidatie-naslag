@@ -327,7 +327,7 @@
     if (!s) {
       return { wie: 'Kies hierboven een GMFCS-niveau',
         wat: ['Na 1½ jaar hangt het schema af van het GMFCS-niveau'],
-        verder: ['Twijfel je over het niveau? Volg het schema van het hogere niveau'] };
+        verder: ['Twijfel je over het niveau? Volg het schema van het hogere niveau'], link: true };
     }
     var wat = s.bezoeken.map(function (b) { return jaar(b[0]) + ' jaar: ' + klein(H.wat[b[1]]); });
     if (s.vervolgTekst) wat.push(s.vervolgTekst);
@@ -347,7 +347,8 @@
         '<p class="cpc-wie">' + esc(k.wie) + '</p><dl>' +
         '<dt>Wat</dt><dd>' + lijst(k.wat) + '</dd>' +
         '<dt>Verder</dt><dd>' + lijst(k.verder) +
-        (k.link ? '<p style="margin:6px 0 0"><a href="beslisboom-heup.html">Beslisboom heup: volgende moment uitrekenen en MP beoordelen</a></p>' : '') +
+        (k.link ? '<p style="margin:6px 0 0"><a href="https://richtlijnendatabase.nl/gerelateerde_documenten/bijlage/17205/1/92/Screeningsschema%20heupluxatie.html" target="_blank" rel="noopener">Screeningsschema heupluxatie (bijlage bij de richtlijn)</a></p>' +
+          '<p style="margin:4px 0 0"><a href="beslisboom-heup.html">Beslisboom heup: volgende moment uitrekenen en MP beoordelen</a></p>' : '') +
         '</dd></dl></div>';
     }).join('');
   }
