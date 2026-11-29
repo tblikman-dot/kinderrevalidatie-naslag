@@ -161,9 +161,11 @@
     <div class="sbc-let-op">
       <strong>FMS elk jaar, maar de revalidatiearts in het centrum niet elk jaar</strong>
       De richtlijn vraagt de FMS jaarlijks vast te leggen. In de carrousel zit de revalidatiearts
-      vanaf 4 jaar alleen op 4, 6, 12 en 17 jaar. De tussenjaren komen volgens het schema bij de
-      revalidatiearts elders (zie het andere tabblad). De richtlijn noemt geen startleeftijd; het
-      schema begint op 4 jaar.
+      vanaf 4 jaar alleen op 4, 6, 12 en 17 jaar. Afspraak: staat het kind poliklinisch onder
+      controle van revalidatie, dan komt de FMS in de tussenjaren daar (zie het andere tabblad).
+      Staat het kind niet onder controle, dan alleen op de vaste teammomenten. Bij die kinderen
+      wordt de FMS dus niet elk jaar vastgelegd, en dat wijkt af van de richtlijn. De richtlijn
+      noemt geen startleeftijd; het schema begint op 4 jaar.
     </div>
     <div class="sbc-let-op">
       <strong>De eerste twee jaar</strong>
@@ -189,8 +191,14 @@
       <strong>De richtlijn noemt voor de regio geen intervallen</strong>
       Voor de regionale revalidatiearts, het revalidatiecentrum, de kinderfysiotherapeut en de
       ergotherapeut staan in de richtlijn geen frequenties of leeftijden. Het enige interval op dit
-      tabblad, minimaal één keer per jaar, komt uit het UMCG-schema. De FMS-jaren zijn afgeleid: het
-      zijn de jaren vanaf 4 waarin de revalidatiearts niet in de carrousel zit.
+      tabblad, minimaal één keer per jaar, komt uit het UMCG-schema.
+    </div>
+    <div class="sbc-let-op">
+      <strong>Alleen voor kinderen die onder controle staan</strong>
+      Dit tabblad geldt voor kinderen die poliklinisch onder controle staan van revalidatie. Dan
+      komt de FMS hier in de jaren vanaf 4 waarin de revalidatiearts niet in de carrousel zit; die
+      jaren zijn afgeleid uit het schema. Staat het kind niet onder controle, dan wordt de FMS
+      alleen op de vaste teammomenten vastgelegd.
     </div>
 
     <h2>Per moment</h2>
@@ -199,8 +207,13 @@
 
   <div class="sbc-bron">
     <p><strong>Bron schema:</strong> UMCG-carrouselschema per specialisme, revisie van 22-10-2026,
-    de regels van de kinderrevalidatiearts. Overgenomen uit het gesprek waarin die tekst is
-    vastgesteld, niet uit het Word-document zelf. Afkortingen zoals in het schema.</p>
+    de regels van de kinderrevalidatiearts. In het team vastgesteld; het definitieve bericht volgt
+    nog, want nog niet alle disciplines hebben het bevestigd (onder andere neurologie).
+    Overgenomen uit het gesprek waarin die tekst is vastgesteld, niet uit het Word-document zelf.
+    Afkortingen zoals in het schema.</p>
+    <p><strong>Afspraak FMS:</strong> jaarlijks poliklinisch bij kinderen die onder controle staan
+    van revalidatie, anders alleen op de teammomenten. Zoals de behandelend arts die op
+    29-11-2026 heeft aangeleverd; staat niet in het schema.</p>
     <p><strong>Bron richtlijn:</strong> richtlijn Loopvaardigheid Spina Bifida, modules
     <a href="https://richtlijnendatabase.nl/richtlijn/loopvaardigheid_spina_bifida/spina_bifida_organisatie_van_de_zorg/zorg_tijdens_geboorte_en_eerste_twee_levensjaren.html" target="_blank" rel="noopener">Zorg tijdens geboorte en eerste twee levensjaren</a>
     en
@@ -245,7 +258,7 @@
         stippen: [W12, 1, 4, 6, 12, 17].map(function (t) { return { t: t, soort: 'zacht' }; }) },
       { naam: 'Revalidatiearts lokaal', noot: 'schema: minimaal 1x per jaar, doorlopend',
         balk: { van: 0, tot: 18 } },
-      { naam: 'FMS', noot: 'jaarlijks; lokaal in de jaren zonder carrousel',
+      { naam: 'FMS', noot: 'jaarlijks bij kinderen onder controle; lokaal in de jaren zonder carrousel',
         stippen: reeks(4, 17).map(function (t) { return { t: t, soort: [4, 6, 12, 17].indexOf(t) > -1 ? 'zacht' : 'vol' }; }) },
       { naam: 'Kinderfysiotherapeut', noot: 'richtlijn: jaarlijks motorische test, als betrokken',
         balk: { van: 2, tot: 18 } },
@@ -287,8 +300,8 @@
         aandacht: ['Na foetale chirurgie nauwgezet volgen, zonder genoemd interval', 'Transitie vast onderdeel vanaf 12 jaar, gestructureerde methode; overgang meestal rond 18, uitloop tot 23 jaar', 'Systematisch screenen op aandacht en executieve functies, zonder frequentie'] }
     ],
     lokaal: [
-      { kop: 'Elk jaar', bron: 'schema', wie: 'Revalidatiearts elders · doorlopend',
-        onderzoek: ['FMS jaarlijks'],
+      { kop: 'Elk jaar', bron: 'schema', wie: 'Revalidatiearts elders · doorlopend, bij kinderen die onder controle staan',
+        onderzoek: ['FMS jaarlijks (vanaf 4 jaar; in de carrouseljaren in het SB-centrum)'],
         aandacht: ['Minimaal jaarlijks kort consult', 'Scoliosescreening (met kinderneuroloog)', 'SB-paspoort met actieplannen'] },
       { kop: 'Eerste twee jaar', bron: 'richtlijn', wie: 'Bij meer ondersteuningsbehoefte in de ontwikkeling',
         onderzoek: ['Overweeg de inzet van een extramuraal revalidatieteam en eerstelijns paramedici'],
