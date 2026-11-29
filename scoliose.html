@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Scoliose</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbfbfd">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KR Naslag">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background: var(--papier); }
+  .sco-wrap { max-width: 800px; margin: 0 auto; padding: 22px 18px 70px; font-family: system-ui, sans-serif; }
+
+  .sco-label {
+    display: inline-block; margin: 0 0 12px;
+    font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-zacht); padding: 5px 11px; border-radius: 20px;
+  }
+  .sco-wrap h1 { font-size: clamp(26px, 4.6vw, 36px); line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.03em; }
+  .sco-intro { font-size: 16px; line-height: 1.55; color: var(--muted); margin: 0 0 18px; max-width: 60ch; }
+
+  .sco-keuze { display: flex; gap: 2px; background: #ececf0; border-radius: 12px; padding: 3px; margin: 0 0 18px; }
+  .sco-knop {
+    flex: 1; border: none; background: none; border-radius: 9px; padding: 9px 4px;
+    font: inherit; font-size: 14px; font-weight: 600; line-height: 1.25; color: var(--muted); cursor: pointer;
+  }
+  .sco-knop[aria-selected="true"] {
+    background: var(--paneel); color: var(--inkt);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 2px 8px rgba(0, 0, 0, .06);
+  }
+  .sco-knop:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .sco-wrap h2 { font-size: 20px; margin: 26px 0 12px; letter-spacing: -0.02em; }
+  .sco-blok {
+    background: var(--paneel); border: 1px solid var(--lijn); border-radius: 16px;
+    padding: 15px 16px 13px; margin-bottom: 12px; font-size: 14px; line-height: 1.55;
+  }
+  .sco-blok h3 { font-size: 16px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sco-blok ul { margin: 4px 0 0; padding-left: 18px; }
+  .sco-blok li { margin: 3px 0; }
+  .sco-blok p { margin: 0 0 6px; }
+  .sco-blok a { color: var(--accent); }
+  .sco-bronmerk {
+    display: inline-block; margin-left: 6px; vertical-align: 1px;
+    font-size: 11px; font-weight: 700; letter-spacing: .03em;
+    color: var(--muted); border: 1px solid var(--lijn); border-radius: 6px; padding: 0 5px;
+  }
+  .sco-bronmerk.r { color: var(--accent); border-color: var(--accent-zacht); background: var(--accent-zacht); }
+
+  .sco-tabel { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 4px; }
+  .sco-tabel th, .sco-tabel td { text-align: left; vertical-align: top; padding: 7px 8px 7px 0; border-top: 1px solid var(--lijn); }
+  .sco-tabel th { white-space: nowrap; font-weight: 700; width: 5.5em; }
+
+  .sco-let-op {
+    font-size: 14px; line-height: 1.55;
+    background: var(--vlag-vlak, #fdf3dd); color: var(--vlag-inkt, #6b4e06);
+    border-radius: 14px; padding: 13px 16px; margin-bottom: 12px;
+  }
+  .sco-let-op strong { display: block; margin-bottom: 2px; }
+
+  .sco-bron { font-size: 13px; line-height: 1.55; color: var(--muted); border-top: 1px solid var(--lijn); padding-top: 12px; margin-top: 18px; }
+  .sco-bron p { margin: 0 0 8px; }
+  .sco-bron strong { color: var(--inkt); }
+  .sco-bron a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="offline-balk">Geen internet — deze pagina werkt gewoon door.</div>
+
+<header class="topbar">
+  <div class="topbar-title">Scoliose</div>
+</header>
+
+<div class="sco-wrap">
+  <span class="sco-label">Onderzoek · verwijzen · controle</span>
+  <h1>Scoliose</h1>
+  <p class="sco-intro">Herkennen, wanneer een foto en wanneer doorverwijzen naar de kinderorthopeed of het wervelkolomteam. Idiopathisch, bij spina bifida en bij cerebrale parese.</p>
+
+  <div class="sco-keuze" role="tablist" aria-label="Soort scoliose">
+    <button class="sco-knop" role="tab" id="scoKnopIdio" aria-controls="scoIdio" data-paneel="idio" aria-selected="true">Idiopathisch</button>
+    <button class="sco-knop" role="tab" id="scoKnopSb" aria-controls="scoSb" data-paneel="sb" aria-selected="false" tabindex="-1">Spina bifida</button>
+    <button class="sco-knop" role="tab" id="scoKnopCp" aria-controls="scoCp" data-paneel="cp" aria-selected="false" tabindex="-1">Cerebrale parese</button>
+  </div>
+
+  <!-- ===== IDIOPATHISCH ===== -->
+  <section id="scoIdio" role="tabpanel" aria-labelledby="scoKnopIdio">
+    <div class="sco-let-op">
+      <strong>Geen Nederlandse richtlijn</strong>
+      Voor idiopathische scoliose staat er geen richtlijn in de Richtlijnendatabase. Er loopt een
+      project van de Nederlandse scoliosecentra dat tot een richtlijn moet leiden. Deze kaart
+      gebruikt een Nederlandse nascholing (Huisarts en Wetenschap, 2024) en de internationale
+      SOSORT-richtlijn (2016).
+    </div>
+
+    <h2>Herkennen</h2>
+    <div class="sco-blok">
+      <h3>Definitie <span class="sco-bronmerk">H&amp;W</span></h3>
+      <ul>
+        <li>Een driedimensionale verkromming van de wervelkolom van meer dan 10 graden (Cobb), op een staande foto.</li>
+        <li>Idiopathisch is een diagnose na uitsluiting. Bij het eerste onderzoek: familie- en eigen anamnese en een volledig lichamelijk en neurologisch onderzoek (SOSORT).</li>
+        <li>Functionele scoliose: een zijdelingse kromming door een oorzaak buiten de wervelkolom, zonder afwijkingen van wervels of ribben.</li>
+        <li>De Cobb-hoek kan alleen op een foto bepaald worden, niet klinisch.</li>
+      </ul>
+    </div>
+    <div class="sco-blok">
+      <h3>Lichamelijk onderzoek <span class="sco-bronmerk">H&amp;W</span> <span class="sco-bronmerk">SOSORT</span></h3>
+      <ul>
+        <li>Silhouet: asymmetrische tailledriehoek, schouderhoogteverschil, afstaand schouderblad.</li>
+        <li>Buktest (Adams): een gibbus aan één kant van de rug past bij een structurele scoliose.</li>
+        <li>Rotatie meten met scoliometer of een gradenmeter-app. H&amp;W: 0–3° fysiologisch, meer dan 4° past bij scoliose. SOSORT: 5° en 7° als verwijsgrens bij screening.</li>
+        <li>Beenlengte altijd beoordelen: bij beenlengteverschil verdwijnt de bolling bij zitten en bukken. Zie <a href="beenlengte.html">Beenlengteverschil</a>.</li>
+        <li>SOSORT: kinderartsen, huisartsen en sportartsen doen de buktest met scoliometer bij elk onderzoek van een kind van 8 tot 15 jaar.</li>
+      </ul>
+    </div>
+    <div class="sco-blok">
+      <h3>Groei en risico op progressie <span class="sco-bronmerk">H&amp;W</span></h3>
+      <ul>
+        <li>Een structurele scoliose neemt toe tijdens een groeispurt. De meeste veranderingen tussen 10 en 15 jaar.</li>
+        <li>Meisjes die ten minste een jaar regelmatig menstrueren: kleine kans op een groeispurt.</li>
+        <li>Restgroei schatten: Tanner-stadium, herhaalde lengtemetingen of Sanders-classificatie (foto linkerhand).</li>
+      </ul>
+    </div>
+
+    <h2>Verwijzen</h2>
+    <div class="sco-blok">
+      <h3>Naar de kinderorthopeed of het wervelkolomteam <span class="sco-bronmerk">H&amp;W</span></h3>
+      <ul>
+        <li>Bij een vermoeden van scoliose vroeg en laagdrempelig verwijzen.</li>
+        <li>Bij twijfel een röntgenfoto aanvragen of verwijzen.</li>
+        <li>Gibbus van 4° of minder: na een half jaar opnieuw controleren.</li>
+        <li>Kinderen in de groei met een bewezen scoliose: verwijzen; de orthopeed volgt de progressie.</li>
+      </ul>
+    </div>
+    <div class="sco-blok">
+      <h3>Rode vlaggen: denk aan een andere oorzaak <span class="sco-bronmerk">H&amp;W</span> <span class="sco-bronmerk">SOSORT</span></h3>
+      <ul>
+        <li>Aanzienlijke rugpijn: komt bij idiopathische scoliose niet vaak voor. Denk aan ontsteking of een tumor.</li>
+        <li>Neurologische afwijkingen: aanvullend neurologisch onderzoek. Een MRI is voor de deformiteit zelf niet nodig, maar wel om een niet-idiopathische oorzaak uit te sluiten: Chiari-malformatie, syringomyelie, diastematomyelie of tethered cord (SOSORT).</li>
+      </ul>
+      <p style="margin-top:6px;color:var(--muted)">Andere rode vlaggen die vaak genoemd worden, zoals een linksconvexe thoracale bocht of jonge leeftijd, staan in deze twee bronnen niet als rode vlag.</p>
+    </div>
+
+    <h2>Behandelgrenzen en controle</h2>
+    <div class="sco-blok">
+      <h3>Naar Cobb-hoek, in de groei <span class="sco-bronmerk">H&amp;W</span></h3>
+      <table class="sco-tabel">
+        <tr><th>10–25°</th><td>Scoliosespecifieke fysiotherapie; kinderen in de groei ook naar de orthopeed</td></tr>
+        <tr><th>25–45°</th><td>Daarnaast een brace</td></tr>
+        <tr><th>&gt; 45°</th><td>Operatie te overwegen</td></tr>
+      </table>
+    </div>
+    <div class="sco-blok">
+      <h3>Controle <span class="sco-bronmerk">SOSORT</span></h3>
+      <ul>
+        <li>Observatie: regelmatig klinisch onderzoek, met een interval van 2–3 tot 36–60 maanden, afhankelijk van de situatie.</li>
+        <li>Röntgenfoto bij het eerste onderzoek; daarna eens per 6–12 maanden, met zo min mogelijk opnames (consensus van experts).</li>
+        <li>Met een brace: ten minste eens per 3 tot 6 maanden bij de arts.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== SPINA BIFIDA ===== -->
+  <section id="scoSb" role="tabpanel" aria-labelledby="scoKnopSb" hidden>
+    <div class="sco-let-op">
+      <strong>Geen verwijsgrens of interval in de richtlijn</strong>
+      De richtlijn Loopvaardigheid Spina Bifida noemt scoliose bij de belangrijke, minder bekende
+      problemen, maar geeft geen Cobb-grens en geen controle-interval. Wat er wel staat, staat
+      hieronder.
+    </div>
+
+    <div class="sco-blok">
+      <h3>Wanneer in het controleschema <span class="sco-bronmerk">schema</span></h3>
+      <ul>
+        <li>UMCG-carrousel: wervelkolom bij de revalidatiearts op 4, 6, 12 en 17 jaar.</li>
+        <li>Doorlopend: scoliosescreening door de revalidatiearts, samen met de kinderneuroloog.</li>
+        <li>Zie <a href="sb-controles.html">Controles bij spina bifida</a>.</li>
+      </ul>
+    </div>
+    <div class="sco-blok">
+      <h3>Scoliose als teken van tethered cord <span class="sco-bronmerk r">richtlijn</span></h3>
+      <ul>
+        <li>Een tethered cord kan tijdens de groei het neurologisch niveau doen verslechteren, met achteruitgang van het lopen tot gevolg (tethered cord syndroom).</li>
+        <li>Bij achteruitgang van het lopen door progressieve neurologische uitval: ook orthopedische en urologische diagnostiek, om de diagnose tethered cord syndroom goed te stellen.</li>
+        <li>Wordt een tethered cord syndroom overwogen, dan ook de orthopedische en urologische uitingen onderzoeken. Een toenemende scoliose kan zo'n uiting zijn.</li>
+        <li>SOSORT noemt MRI om een neurologische oorzaak van scoliose uit te sluiten: tethered cord, syringomyelie, Chiari-malformatie.</li>
+        <li>Zie <a href="tetheredcord.html">Tethered cord syndroom</a>.</li>
+      </ul>
+    </div>
+    <div class="sco-blok">
+      <h3>Voor een verwijzing voor correctie <span class="sco-bronmerk r">richtlijn</span></h3>
+      <ul>
+        <li>Er zijn aanwijzingen dat chirurgische correctie van een scoliose bij spina bifida aperta kan leiden tot verslechtering of verlies van lopen (niveau 3).</li>
+        <li>Weeg dat mee bij een verwijzing voor correctie van een kind dat loopt.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== CEREBRALE PARESE ===== -->
+  <section id="scoCp" role="tabpanel" aria-labelledby="scoKnopCp" hidden>
+    <div class="sco-let-op">
+      <strong>15°, niet 10°</strong>
+      De CP-richtlijn spreekt van scoliose bij een Cobb-hoek van 15° of meer. De algemene definitie
+      (Scoliosis Research Society) is 10°. De richtlijn geeft geen verwijsgrens naar de orthopeed
+      en geen screeningsinterval.
+    </div>
+
+    <div class="sco-blok">
+      <h3>Klinisch screenen <span class="sco-bronmerk r">richtlijn</span></h3>
+      <ul>
+        <li>In zit: laterale kromming ja of nee.</li>
+        <li>In zit bij maximale flexie: gibbus ja of nee.</li>
+        <li>Gibbus bij maximale flexie in zit: verder onderzoek met een röntgenfoto.</li>
+        <li>Het voorkomen varieert tussen 5% en 64%, afhankelijk van de populatie.</li>
+      </ul>
+    </div>
+    <div class="sco-blok">
+      <h3>De foto <span class="sco-bronmerk r">richtlijn</span></h3>
+      <ul>
+        <li>Standaard opname, bij voorkeur zittend: klinisch het meest relevant voor de zitbalans.</li>
+        <li>Liggend verdient de voorkeur om een niet-corrigeerbare scoliose vast te stellen.</li>
+        <li>Cobb-hoek. Variabiliteit tussen beoordelaars ± 6°; opeenvolgende foto's door dezelfde beoordelaar.</li>
+        <li>Cobb-hoek 15° of meer: foto na 6 maanden herhalen.</li>
+      </ul>
+    </div>
+    <div class="sco-blok">
+      <h3>Samen met de heup <span class="sco-bronmerk r">richtlijn</span></h3>
+      <ul>
+        <li>Bij bekkenscheefstand met klinisch of radiologisch aangetoonde progressie van de scoliose blijft de heupsurveillance ook na skeletrijpheid nodig.</li>
+        <li>Zie <a href="cp-controles.html">Controles bij CP</a> en de <a href="beslisboom-heup.html">Beslisboom heup</a>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="sco-bron">
+    <p><strong>Idiopathisch:</strong> nascholing "Hoe herken je idiopathische scoliose?",
+    Huisarts en Wetenschap, augustus 2024 (doi 10.1007/s12445-024-2884-0). En
+    <a href="https://doi.org/10.1186/s13013-017-0145-8" target="_blank" rel="noopener">2016 SOSORT guidelines</a>,
+    Scoliosis and Spinal Disorders 2018;13:3; niet volledig gelezen, gericht doorzocht op
+    screening, verwijzen, beeldvorming en controle.</p>
+    <p><strong>Spina bifida:</strong> richtlijn Loopvaardigheid Spina Bifida: modules Zorg tijdens
+    geboorte en eerste twee levensjaren (30-06-2026), Scoliosecorrectie bij spina bifida
+    (01-05-2013), Chirurgische untethering en Prognostische factoren ambulantie. UMCG-carrouselschema,
+    revisie 22-10-2026.</p>
+    <p><strong>Cerebrale parese:</strong> richtlijn Cerebrale parese bij kinderen, module Scoliose
+    (01-05-2015, beoordeeld 09-08-2024), en de bijlage Screeningsschema heupluxatie.</p>
+    <p>Alles samengevat uit de bron, niet letterlijk overgetypt. Merkjes:
+    <span class="sco-bronmerk">H&amp;W</span> nascholing, <span class="sco-bronmerk">SOSORT</span>
+    internationale richtlijn, <span class="sco-bronmerk r">richtlijn</span> Nederlandse richtlijn,
+    <span class="sco-bronmerk">schema</span> UMCG-schema.</p>
+  </div>
+</div>
+
+<script src="indeling.js"></script>
+<script src="kern.js"></script>
+<script src="palet.js"></script>
+<script src="inhoud.js"></script>
+<script>
+(function () {
+  // Drie tabbladen. Standaard idiopathisch; #sb en #cp openen de andere. Niets bewaard.
+  var knoppen = Array.prototype.slice.call(document.querySelectorAll('.sco-knop'));
+  function kies(naam, adres) {
+    knoppen.forEach(function (k) {
+      var aan = k.getAttribute('data-paneel') === naam;
+      k.setAttribute('aria-selected', aan ? 'true' : 'false');
+      k.tabIndex = aan ? 0 : -1;
+      document.getElementById(k.getAttribute('aria-controls')).hidden = !aan;
+    });
+    if (adres && history.replaceState) {
+      history.replaceState(null, '', naam === 'idio' ? location.pathname + location.search : '#' + naam);
+    }
+  }
+  function uitAdres() { return location.hash === '#sb' ? 'sb' : location.hash === '#cp' ? 'cp' : 'idio'; }
+  knoppen.forEach(function (k, i) {
+    k.addEventListener('click', function () { kies(k.getAttribute('data-paneel'), true); });
+    k.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var n = knoppen[(i + (e.key === 'ArrowRight' ? 1 : knoppen.length - 1)) % knoppen.length];
+      n.focus(); kies(n.getAttribute('data-paneel'), true);
+    });
+  });
+  kies(uitAdres(), false);
+  window.addEventListener('hashchange', function () { kies(uitAdres(), false); });
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function (e) { console.log('SW niet geregistreerd:', e); });
+  });
+}
+function offlineStatus() { document.body.classList.toggle('is-offline', !navigator.onLine); }
+window.addEventListener('online', offlineStatus);
+window.addEventListener('offline', offlineStatus);
+offlineStatus();
+</script>
+</body>
+</html>

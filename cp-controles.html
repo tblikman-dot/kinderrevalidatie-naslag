@@ -230,7 +230,8 @@
     { kop: 'Heup', bron: 'richtlijn', heup: true },
     { kop: 'Scoliose', bron: 'richtlijn', wie: 'Geen screeningsinterval in de richtlijn',
       wat: ['Objectiveren met een röntgenfoto, bij voorkeur zittend; Cobb-hoek', 'Cobb-hoek 15° of meer: foto na 6 maanden herhalen', 'Opeenvolgende foto’s door dezelfde beoordelaar'],
-      verder: ['Variabiliteit tussen beoordelaars ± 6°', 'De richtlijn noemt 15°, niet de 10° uit de algemene definitie van scoliose (SRS)', 'Liggend verdient de voorkeur om een niet-corrigeerbare scoliose vast te stellen'] },
+      verder: ['Variabiliteit tussen beoordelaars ± 6°', 'De richtlijn noemt 15°, niet de 10° uit de algemene definitie van scoliose (SRS)', 'Liggend verdient de voorkeur om een niet-corrigeerbare scoliose vast te stellen'],
+      links: [['scoliose.html#cp', 'Scoliose bij CP: screenen in zit, foto en heup']] },
     { kop: 'Transitie', bron: 'richtlijn', wie: 'Naar volwassenheid (definitie tot 25 jaar)',
       wat: ['Raadpleeg de Kwaliteitsstandaard Jongeren in transitie van kinderzorg naar volwassenenzorg', 'Verwijs naar cpenontwikkeling.nl en ga het gesprek aan'],
       verder: ['Startleeftijd: niet nagekeken in de volledige module'] },
@@ -347,6 +348,7 @@
         '<p class="cpc-wie">' + esc(k.wie) + '</p><dl>' +
         '<dt>Wat</dt><dd>' + lijst(k.wat) + '</dd>' +
         '<dt>Verder</dt><dd>' + lijst(k.verder) +
+        (m.links ? m.links.map(function (l) { return '<p style="margin:6px 0 0"><a href="' + l[0] + '">' + esc(l[1]) + '</a></p>'; }).join('') : '') +
         (k.link ? '<p style="margin:6px 0 0"><a href="https://richtlijnendatabase.nl/gerelateerde_documenten/bijlage/17205/1/92/Screeningsschema%20heupluxatie.html" target="_blank" rel="noopener">Screeningsschema heupluxatie (bijlage bij de richtlijn)</a></p>' +
           '<p style="margin:4px 0 0"><a href="beslisboom-heup.html">Beslisboom heup: volgende moment uitrekenen en MP beoordelen</a></p>' : '') +
         '</dd></dl></div>';

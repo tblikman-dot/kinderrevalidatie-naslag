@@ -295,6 +295,10 @@
       { kop: '17 jaar', bron: 'schema', wie: 'Hele team · kinderrevalidatiearts, dubbele tijd',
         onderzoek: ['ASIA, FMS, Hoffer', 'Laagdrempelig gangbeeldanalyse', 'Evt. NPO vóór vervolgonderwijs', 'Vooraf transitievragenlijst'],
         aandacht: ['Wervelkolom, heupen, voetstand', 'Voorbereiding op 18 jaar (Wmo/Zvw/Wlz, Wajong, mentorschap/bewind, CBR, autoaanpassing)', 'Warme overdracht naar revalidatiearts volwassenen, gezamenlijk transitieconsult'] },
+      { kop: 'Wervelkolom en scoliose', bron: 'schema', wie: 'Revalidatiearts in de carrousel',
+        onderzoek: ['Wervelkolom op 4, 6, 12 en 17 jaar'],
+        aandacht: ['Doorlopend scoliosescreening, samen met de kinderneuroloog', 'Geen Cobb-grens of interval in de richtlijn'],
+        links: [['scoliose.html#sb', 'Scoliose bij spina bifida: tethered cord en verwijzen']] },
       { kop: 'Ritme van het team', bron: 'richtlijn', wie: 'SB-team, niet specifiek de revalidatiearts',
         onderzoek: ['1e levensjaar: iedere 3 maanden', '2e levensjaar: iedere 6 maanden', 'Vanaf 2 jaar: multidisciplinair spreekuur minimaal één keer per jaar'],
         aandacht: ['Na foetale chirurgie nauwgezet volgen, zonder genoemd interval', 'Transitie vast onderdeel vanaf 12 jaar, gestructureerde methode; overgang meestal rond 18, uitloop tot 23 jaar', 'Systematisch screenen op aandacht en executieve functies, zonder frequentie'] }
@@ -303,6 +307,10 @@
       { kop: 'Elk jaar', bron: 'schema', wie: 'Revalidatiearts elders · doorlopend, bij kinderen die onder controle staan',
         onderzoek: ['FMS jaarlijks (vanaf 4 jaar; in de carrouseljaren in het SB-centrum)'],
         aandacht: ['Minimaal jaarlijks kort consult', 'Scoliosescreening (met kinderneuroloog)', 'SB-paspoort met actieplannen'] },
+      { kop: 'Wervelkolom en scoliose', bron: 'schema', wie: 'Revalidatiearts elders · doorlopend',
+        onderzoek: ['Scoliosescreening, samen met de kinderneuroloog'],
+        aandacht: ['Geen Cobb-grens of interval in de richtlijn'],
+        links: [['scoliose.html#sb', 'Scoliose bij spina bifida: tethered cord en verwijzen']] },
       { kop: 'Eerste twee jaar', bron: 'richtlijn', wie: 'Bij meer ondersteuningsbehoefte in de ontwikkeling',
         onderzoek: ['Overweeg de inzet van een extramuraal revalidatieteam en eerstelijns paramedici'],
         aandacht: ['Therapeutische peutergroep of extra begeleiding op kinderdagverblijf of peuterspeelzaal overwegen', 'Verwijzing naar een (kinder)revalidatiecentrum in de buurt voor individueel vervolg en behandeling kan, als dat voor ouders regionaal makkelijker is', 'De zorgcoördinator houdt zicht op de overdracht van de aanbevelingen van het SB-team'] },
@@ -381,7 +389,8 @@
       return '<div class="sbc-moment"><h3>' + esc(m.kop) + merk + '</h3>' +
         '<p class="sbc-wie">' + esc(m.wie) + '</p><dl>' +
         '<dt>' + kopOnderzoek + '</dt><dd>' + lijst(m.onderzoek) + '</dd>' +
-        '<dt>' + kopAandacht + '</dt><dd>' + lijst(m.aandacht) + '</dd>' +
+        '<dt>' + kopAandacht + '</dt><dd>' + lijst(m.aandacht) +
+        (m.links ? m.links.map(function (l) { return '<p style="margin:6px 0 0"><a style="color:var(--accent)" href="' + l[0] + '">' + esc(l[1]) + '</a></p>'; }).join('') : '') + '</dd>' +
         '</dl></div>';
     }).join('');
   }

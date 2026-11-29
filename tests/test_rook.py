@@ -11,7 +11,7 @@ PAGINAS=["index.html","dosering.html","rcp-spieren.html","rotatie.html",
          "beslisboom-heup.html","gmfcs.html","doelspieren.html","spasticiteit-dystonie.html",
          "myotomen.html","zenuwen.html","zenuwherstel.html","beenlengte.html","heupdysplasie.html",
          "hipscreen.html","tetheredcord.html","neurogene-blaas.html","ddh-stroomschema.html","claude-code.html",
-         "echo-landmarks.html","feedback.html","sb-controles.html","cp-controles.html"]
+         "echo-landmarks.html","feedback.html","sb-controles.html","cp-controles.html","scoliose.html"]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=B)
     fails=0
