@@ -4,7 +4,7 @@
 // die je hebt gezien.
 //
 // Let op bij wijzigen: verhoog CACHE_VERSIE, anders blijven oude bestanden hangen.
-const CACHE_VERSIE = 'krn-v102';
+const CACHE_VERSIE = 'krn-v103';
 
 const APP_BESTANDEN = [
   './',
@@ -21,6 +21,7 @@ const APP_BESTANDEN = [
   './beslisboom-heup.html',
   './gmfcs.html',
   './cp-controles.html',
+  './sb-controles.html',
   './spasticiteit-dystonie.html',
   './doelspieren.html',
   './dosering.html',

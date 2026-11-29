@@ -46,6 +46,9 @@ const DEFAULT_CATS = [
   { id: 'sb', label: 'Spina bifida / neurale buisdefecten', scope: 'MMC, spina bifida occulta, tethered cord',
     zoekwoorden: 'spina bifida myelomeningocele MMC SBO occulta tethered cord retethering filum terminale conus medullaris lipoom syringomyelie hydromyelie neurale buisdefect uitvalsniveau blaasfunctie kyfoscoliose neurogene blaas detrusor onderactief overactief NDO detrusoroveractiviteit areflex slappe blaas outletweerstand sfincter DSD detrusor-sfincter-dyssynergie compliance opslagdruk ledigingsdruk residu capaciteit incontinentie CIC clean intermittent catheterisation zelfkatheterisatie antimuscarinica botulinetoxine detrusor sfincter UUT hogere urinewegen hydronefrose VUR vesico-ureterale reflux nierfunctie urineweginfectie blaasstenen onveilige blaas urodynamica',
     directLinks: [
+      { label: '📋 Controles bij spina bifida — SB-centrum (multidisciplinair spreekuur)', url: 'sb-controles.html', kort: 'Controles bij SB', icoon: '📋', groep: 'zenuw',
+        zoek: 'controle controles spina bifida SB MMC carrousel multidisciplinair spreekuur SB-centrum schema per specialisme leeftijd 12 weken 1 jaar 4 jaar 6 jaar 12 jaar 17 jaar FMS ASIA AIS Hoffer gangbeeldanalyse NPO transitie dubbele tijd lokaal revalidatiecentrum poliklinisch regio jaarlijks kinderfysiotherapeut UMCG richtlijn' },
+      { label: '🏥 Controles bij spina bifida — lokaal revalidatiecentrum (poliklinisch)', url: 'sb-controles.html#lokaal' },
       { label: '🔗 Tethered cord syndroom', url: 'tetheredcord.html', kort: 'Tethered cord', icoon: '🔗', groep: 'zenuw' },
       { label: '🦵 Spieruitvalsniveaus', url: 'myotomen.html' },
       { label: '💧 Neurogene blaas — de vier combinaties', url: 'neurogene-blaas.html', kort: 'Neurogene blaas', icoon: '💧', groep: 'zenuw' },

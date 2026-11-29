@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Controles bij spina bifida</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbfbfd">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KR Naslag">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background: var(--papier); }
+  .sbc-wrap { max-width: 800px; margin: 0 auto; padding: 22px 18px 70px; }
+
+  .sbc-label {
+    display: inline-block; margin: 0 0 12px;
+    font-family: system-ui, sans-serif; font-size: 12px; font-weight: 700;
+    letter-spacing: .06em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-zacht);
+    padding: 5px 11px; border-radius: 20px;
+  }
+  .sbc-wrap h1 { font-size: clamp(26px, 4.6vw, 36px); line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.03em; }
+  .sbc-intro { font-family: system-ui, sans-serif; font-size: 16px; line-height: 1.55; color: var(--muted); margin: 0 0 18px; max-width: 60ch; }
+
+  /* De twee knoppen: SB-centrum (standaard) en lokaal revalidatiecentrum */
+  .sbc-keuze {
+    display: flex; gap: 2px; background: #ececf0; border-radius: 12px; padding: 3px;
+    margin: 0 0 18px; font-family: system-ui, sans-serif;
+  }
+  .sbc-knop {
+    flex: 1; border: none; background: none; border-radius: 9px; padding: 9px 8px;
+    font: inherit; font-size: 14px; font-weight: 600; line-height: 1.25; color: var(--muted);
+    cursor: pointer; text-align: center;
+  }
+  .sbc-knop small { display: block; font-size: 12px; font-weight: 500; margin-top: 2px; }
+  .sbc-knop[aria-selected="true"] {
+    background: var(--paneel); color: var(--inkt);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 2px 8px rgba(0, 0, 0, .06);
+  }
+  .sbc-knop:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .sbc-kaart {
+    background: var(--paneel); border: 1px solid var(--lijn); border-radius: 18px;
+    box-shadow: var(--schaduw); padding: 18px 12px 12px; margin-bottom: 12px;
+  }
+  .sbc-kaart svg { width: 100%; height: auto; display: block; }
+  .sbc-kaart text { font-family: system-ui, sans-serif; fill: var(--inkt); }
+  .sbc-as-kop { margin: 0 0 6px; font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); }
+  .sbc-zone-kop { font-size: 24px; font-weight: 700; fill: var(--accent); }
+  .sbc-zone-kop.zacht { fill: var(--muted); }
+  .sbc-rijnaam { font-size: 25px; font-weight: 600; }
+  .sbc-rijnoot { font-size: 20px; fill: var(--muted); }
+  .sbc-as { font-size: 22px; fill: var(--muted); }
+  .sbc-stip { fill: var(--accent); }
+  .sbc-stip.zacht { fill: #9aa3ab; }
+  .sbc-stip.hol { fill: var(--paneel); stroke: var(--accent); stroke-width: 2.4; }
+  .sbc-balk { fill: var(--accent); opacity: .28; }
+  .sbc-balk.zacht { fill: #9aa3ab; }
+  .sbc-grens { stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 4 4; }
+  .sbc-lijn { stroke: var(--lijn); stroke-width: 1; }
+  .sbc-zone-onder { fill: var(--accent-zacht); }
+  .sbc-zone-boven { fill: #f5f5f7; }
+
+  .sbc-legenda {
+    display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 18px; padding: 0 4px;
+    font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted);
+  }
+  .sbc-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .sbc-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+  .sbc-legenda i.groot { width: 15px; height: 15px; }
+  .sbc-legenda i.hol { background: var(--paneel); border: 2px solid var(--accent); }
+  .sbc-legenda i.zacht { background: #9aa3ab; }
+  .sbc-legenda i.balk { width: 22px; height: 9px; border-radius: 5px; background: var(--accent); opacity: .28; }
+
+  .sbc-paneel h2 {
+    font-size: 20px; margin: 26px 0 12px; letter-spacing: -0.02em;
+  }
+  .sbc-momenten { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .sbc-moment {
+    background: var(--paneel); border: 1px solid var(--lijn); border-radius: 16px; padding: 15px 16px 13px;
+    font-family: system-ui, sans-serif; font-size: 14px; line-height: 1.5;
+  }
+  .sbc-moment h3 { font-size: 16px; margin: 0 0 2px; letter-spacing: -0.01em; }
+  .sbc-moment .sbc-wie { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+  .sbc-moment dl { margin: 0; }
+  .sbc-moment dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-top: 8px; }
+  .sbc-moment dd { margin: 2px 0 0; }
+  .sbc-moment ul { margin: 4px 0 0; padding-left: 18px; }
+  .sbc-moment li { margin: 2px 0; }
+  .sbc-bronmerk {
+    display: inline-block; margin-left: 6px; vertical-align: 1px;
+    font-size: 11px; font-weight: 700; letter-spacing: .03em;
+    color: var(--muted); border: 1px solid var(--lijn); border-radius: 6px; padding: 0 5px;
+  }
+  .sbc-bronmerk.r { color: var(--accent); border-color: var(--accent-zacht); background: var(--accent-zacht); }
+
+  .sbc-let-op {
+    font-family: system-ui, sans-serif; font-size: 14px; line-height: 1.55;
+    background: var(--vlag-vlak, #fdf3dd); color: var(--vlag-inkt, #6b4e06);
+    border-radius: 14px; padding: 13px 16px; margin-bottom: 12px;
+  }
+  .sbc-let-op strong { display: block; margin-bottom: 2px; }
+
+  .sbc-bron {
+    font-family: system-ui, sans-serif; font-size: 13px; line-height: 1.55; color: var(--muted);
+    border-top: 1px solid var(--lijn); padding-top: 12px; margin-top: 18px;
+  }
+  .sbc-bron p { margin: 0 0 8px; }
+  .sbc-bron strong { color: var(--inkt); }
+  .sbc-bron a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="offline-balk">Geen internet — deze pagina werkt gewoon door.</div>
+
+<header class="topbar">
+  <div class="topbar-title">Controles bij spina bifida</div>
+</header>
+
+<div class="sbc-wrap">
+  <span class="sbc-label">UMCG-carrousel · richtlijn spina bifida 2026</span>
+  <h1>Controles bij spina bifida</h1>
+  <p class="sbc-intro">De vaste momenten voor de revalidatiearts, naar leeftijd. Kies of je in het SB-centrum werkt of in het lokale revalidatiecentrum.</p>
+
+  <div class="sbc-keuze" role="tablist" aria-label="Waar zie je het kind">
+    <button class="sbc-knop" id="sbcKnopCentrum" role="tab" aria-selected="true" aria-controls="sbcCentrum" data-paneel="centrum">
+      SB-centrum<small>multidisciplinair spreekuur</small>
+    </button>
+    <button class="sbc-knop" id="sbcKnopLokaal" role="tab" aria-selected="false" aria-controls="sbcLokaal" data-paneel="lokaal" tabindex="-1">
+      Lokaal revalidatiecentrum<small>poliklinische revalidatie</small>
+    </button>
+  </div>
+
+  <!-- ===== SB-CENTRUM ===== -->
+  <section class="sbc-paneel" id="sbcCentrum" role="tabpanel" aria-labelledby="sbcKnopCentrum">
+    <div class="sbc-kaart">
+      <p class="sbc-as-kop">Leeftijd in jaren · de eerste twee jaar zijn uitvergroot</p>
+      <svg id="sbcLijnCentrum" viewBox="0 0 720 470" role="img"></svg>
+    </div>
+    <div class="sbc-legenda">
+      <span><i></i>standaard</span>
+      <span><i class="groot"></i>hele team, dubbele tijd</span>
+      <span><i class="hol"></i>op indicatie</span>
+      <span><i class="balk"></i>doorlopend</span>
+    </div>
+
+    <h2>Per moment</h2>
+    <div class="sbc-momenten" id="sbcMomentenCentrum"></div>
+
+    <h2>Waar schema en richtlijn verschillen</h2>
+    <div class="sbc-let-op">
+      <strong>ASIA op 6, 12 en 17 jaar, niet rond 8 en 18</strong>
+      De richtlijn noemt AIS-classificatie rond 8 en 18 jaar, en herhalen bij vermoeden van
+      verslechtering. Het schema doet de ASIA op 6, 12 en 17 jaar, en op 8 jaar alleen als die op
+      6 jaar niet is gelukt. 8 jaar is dus bewust geen standaardmoment.
+    </div>
+    <div class="sbc-let-op">
+      <strong>FMS elk jaar, maar de revalidatiearts in het centrum niet elk jaar</strong>
+      De richtlijn vraagt de FMS jaarlijks vast te leggen. In de carrousel zit de revalidatiearts
+      vanaf 4 jaar alleen op 4, 6, 12 en 17 jaar. De tussenjaren komen volgens het schema bij de
+      revalidatiearts elders (zie het andere tabblad). De richtlijn noemt geen startleeftijd; het
+      schema begint op 4 jaar.
+    </div>
+    <div class="sbc-let-op">
+      <strong>De eerste twee jaar</strong>
+      Het ritme van elke 3 maanden en elke 6 maanden geldt voor het SB-team, niet specifiek voor
+      de revalidatiearts. In het schema zit de revalidatiearts op 12 weken en op 1 jaar. Na foetale
+      chirurgie: nauwgezet volgen; de richtlijn noemt daar geen interval bij.
+    </div>
+  </section>
+
+  <!-- ===== LOKAAL REVALIDATIECENTRUM ===== -->
+  <section class="sbc-paneel" id="sbcLokaal" role="tabpanel" aria-labelledby="sbcKnopLokaal" hidden>
+    <div class="sbc-kaart">
+      <p class="sbc-as-kop">Leeftijd in jaren · de eerste twee jaar zijn uitvergroot</p>
+      <svg id="sbcLijnLokaal" viewBox="0 0 720 410" role="img"></svg>
+    </div>
+    <div class="sbc-legenda">
+      <span><i></i>lokaal</span>
+      <span><i class="zacht"></i>in het SB-centrum</span>
+      <span><i class="balk"></i>doorlopend</span>
+    </div>
+
+    <div class="sbc-let-op">
+      <strong>De richtlijn noemt voor de regio geen intervallen</strong>
+      Voor de regionale revalidatiearts, het revalidatiecentrum, de kinderfysiotherapeut en de
+      ergotherapeut staan in de richtlijn geen frequenties of leeftijden. Het enige interval op dit
+      tabblad, minimaal één keer per jaar, komt uit het UMCG-schema. De FMS-jaren zijn afgeleid: het
+      zijn de jaren vanaf 4 waarin de revalidatiearts niet in de carrousel zit.
+    </div>
+
+    <h2>Per moment</h2>
+    <div class="sbc-momenten" id="sbcMomentenLokaal"></div>
+  </section>
+
+  <div class="sbc-bron">
+    <p><strong>Bron schema:</strong> UMCG-carrouselschema per specialisme, revisie van 22-10-2026,
+    de regels van de kinderrevalidatiearts. Overgenomen uit het gesprek waarin die tekst is
+    vastgesteld, niet uit het Word-document zelf. Afkortingen zoals in het schema.</p>
+    <p><strong>Bron richtlijn:</strong> richtlijn Loopvaardigheid Spina Bifida, modules
+    <a href="https://richtlijnendatabase.nl/richtlijn/loopvaardigheid_spina_bifida/spina_bifida_organisatie_van_de_zorg/zorg_tijdens_geboorte_en_eerste_twee_levensjaren.html" target="_blank" rel="noopener">Zorg tijdens geboorte en eerste twee levensjaren</a>
+    en
+    <a href="https://richtlijnendatabase.nl/richtlijn/loopvaardigheid_spina_bifida/spina_bifida_organisatie_van_de_zorg/poliklinische_zorg_voor_kinderen_ouder_dan_twee_jaar_en_adolescenten_met_spina_bifida.html" target="_blank" rel="noopener">Poliklinische zorg voor kinderen ouder dan twee jaar en adolescenten</a>,
+    gepubliceerd 30-06-2026. Samengevat uit de online modules en uit de richtlijnmodules (cluster
+    Motorische stoornissen) als Word-bestand; niet letterlijk overgetypt. Kwaliteit van bewijs:
+    niet van toepassing (klinische consensus); sterke aanbeveling voor de organisatie van zorg.</p>
+    <p>Merkjes: <span class="sbc-bronmerk">schema</span> UMCG-schema,
+    <span class="sbc-bronmerk r">richtlijn</span> landelijke richtlijn. Geen patiëntgegevens op deze pagina.</p>
+  </div>
+</div>
+
+<script src="indeling.js"></script>
+<script src="kern.js"></script>
+<script src="palet.js"></script>
+<script src="inhoud.js"></script>
+<script>
+(function () {
+  // ===== Gegevens. De tijdlijnen en de kaarten lezen allebei hieruit. =====
+  // t = leeftijd in jaren. 12 weken = 12/52 jaar.
+  // soort: 'vol' standaard, 'groot' hele team/dubbele tijd, 'hol' op indicatie, 'zacht' in het SB-centrum.
+  var W12 = 12 / 52;
+
+  var TIJDLIJN = {
+    centrum: [
+      { naam: 'SB-team', noot: 'richtlijn',
+        stippen: [0.25, 0.5, 0.75, 1, 1.5, 2].concat(reeks(3, 17)).map(function (t) { return { t: t, soort: 'vol' }; }) },
+      { naam: 'Revalidatiearts', noot: 'schema',
+        stippen: [{ t: W12, soort: 'vol' }, { t: 1, soort: 'vol' }, { t: 4, soort: 'vol' },
+                  { t: 6, soort: 'groot' }, { t: 8, soort: 'hol' }, { t: 12, soort: 'groot' }, { t: 17, soort: 'groot' }] },
+      { naam: 'FMS', noot: 'schema: in het centrum',
+        stippen: [4, 6, 12, 17].map(function (t) { return { t: t, soort: 'vol' }; }) },
+      { naam: 'ASIA', noot: 'schema',
+        stippen: [{ t: 6, soort: 'vol' }, { t: 8, soort: 'hol' }, { t: 12, soort: 'vol' }, { t: 17, soort: 'vol' }] },
+      { naam: 'Gangbeeldanalyse', noot: 'schema',
+        stippen: [{ t: 4, soort: 'vol' }, { t: 6, soort: 'hol' }, { t: 12, soort: 'hol' }, { t: 17, soort: 'hol' }] },
+      { naam: 'Transitie', noot: 'richtlijn: vanaf 12 jaar',
+        balk: { van: 12, tot: 18 }, stippen: [{ t: 17, soort: 'vol' }] }
+    ],
+    lokaal: [
+      { naam: 'Revalidatiearts SB-centrum', noot: 'ter informatie',
+        stippen: [W12, 1, 4, 6, 12, 17].map(function (t) { return { t: t, soort: 'zacht' }; }) },
+      { naam: 'Revalidatiearts lokaal', noot: 'schema: minimaal 1x per jaar, doorlopend',
+        balk: { van: 0, tot: 18 } },
+      { naam: 'FMS', noot: 'jaarlijks; lokaal in de jaren zonder carrousel',
+        stippen: reeks(4, 17).map(function (t) { return { t: t, soort: [4, 6, 12, 17].indexOf(t) > -1 ? 'zacht' : 'vol' }; }) },
+      { naam: 'Kinderfysiotherapeut', noot: 'richtlijn: jaarlijks motorische test, als betrokken',
+        balk: { van: 2, tot: 18 } },
+      { naam: 'Scoliosescreening', noot: 'schema: doorlopend, met kinderneuroloog',
+        balk: { van: 0, tot: 18 } }
+    ]
+  };
+
+  // Tekst per moment. 'bron': 'schema' of 'richtlijn'. Schema-tekst zoals in de revisie van 22-10.
+  var MOMENTEN = {
+    centrum: [
+      { kop: 'Prenataal / opname', bron: 'schema',
+        wie: 'Revalidatiearts (of kinderneuroloog) namens het SB-team bij de counseling; revalidatiearts in het opnameteam',
+        onderzoek: ['Motorisch en sensibel uitgangsniveau per segment'],
+        aandacht: ['Latexvrij beleid', 'Na foetale chirurgie: register, strakkere follow-up'] },
+      { kop: '12 weken', bron: 'schema', wie: 'Kinderrevalidatiearts',
+        onderzoek: ['Spierfunctie per segment + sensibiliteit (uitgangsniveau)', 'Ontwikkelingsinstrument (bv. AIMS) via FT'],
+        aandacht: ['Uitleg rol kinderrevalidatie', 'Ontwikkeling, WK, heupen, voeten', 'Voorlichting verwachte motoriek/mijlpalen', 'Verwijzing kinderFT eerste lijn', 'Huid/drukplekken'] },
+      { kop: '1 jaar', bron: 'schema', wie: 'Kinderrevalidatiearts',
+        onderzoek: ['Spierfunctie per segment (t.o.v. uitgangsniveau)', 'Contracturen heup/knie/voet'],
+        aandacht: ['Zitbalans', 'Staprogramma (stastoel/parapodium 12–18 mnd)', 'Orthesen/schoeisel', 'Huid', 'Indicatie FT/ET/therapeutische peutergroep'] },
+      { kop: '4 jaar', bron: 'schema', wie: 'Kinderrevalidatiearts',
+        onderzoek: ['FMS (vanaf nu jaarlijks), Hoffer', '3D-gangbeeldanalyse als uitgangsmeting zodra het kind goed loopt', 'Overweeg NPO rond schoolstart'],
+        aandacht: ['Wervelkolom, orthesen/schoeisel, contracturen, voetstand, drukplekken', 'Ergotherapie? (ADL, school/woning)'] },
+      { kop: '6 jaar', bron: 'schema', wie: 'Hele team · kinderrevalidatiearts, dubbele tijd',
+        onderzoek: ['ASIA, FMS, Hoffer, spierfunctie (MRC)', 'Laagdrempelig NPO', 'Evt. gangbeeldanalyse als die nog niet is gedaan', 'Rolstoelgebruikers: WST/Shuttle Ride Test overwegen (eerste lijn)'],
+        aandacht: ['Wervelkolom, heupen, voetstand', 'Uitleg transitiefases', 'Huid, botgezondheid, gewicht'] },
+      { kop: '8 jaar', bron: 'schema', wie: 'Kinderrevalidatiearts · alleen als ASIA op 6 jaar niet is gelukt',
+        onderzoek: ['ASIA'],
+        aandacht: ['Geen standaardmoment'] },
+      { kop: '12 jaar', bron: 'schema', wie: 'Hele team · kinderrevalidatiearts, dubbele tijd',
+        onderzoek: ['ASIA, FMS, Hoffer, spierfunctie', 'Laagdrempelig gangbeeldanalyse', 'NPO, overweeg herhaling rond overgang VO'],
+        aandacht: ['Wervelkolom, heupen, voetstand', 'Uitleg transitie', 'Zelfmanagement katheteriseren/darm', 'Deel van het consult met de jongere alleen (o.a. seksualiteit)'] },
+      { kop: '17 jaar', bron: 'schema', wie: 'Hele team · kinderrevalidatiearts, dubbele tijd',
+        onderzoek: ['ASIA, FMS, Hoffer', 'Laagdrempelig gangbeeldanalyse', 'Evt. NPO vóór vervolgonderwijs', 'Vooraf transitievragenlijst'],
+        aandacht: ['Wervelkolom, heupen, voetstand', 'Voorbereiding op 18 jaar (Wmo/Zvw/Wlz, Wajong, mentorschap/bewind, CBR, autoaanpassing)', 'Warme overdracht naar revalidatiearts volwassenen, gezamenlijk transitieconsult'] },
+      { kop: 'Ritme van het team', bron: 'richtlijn', wie: 'SB-team, niet specifiek de revalidatiearts',
+        onderzoek: ['1e levensjaar: iedere 3 maanden', '2e levensjaar: iedere 6 maanden', 'Vanaf 2 jaar: multidisciplinair spreekuur minimaal één keer per jaar'],
+        aandacht: ['Na foetale chirurgie nauwgezet volgen, zonder genoemd interval', 'Transitie vast onderdeel vanaf 12 jaar, gestructureerde methode; overgang meestal rond 18, uitloop tot 23 jaar', 'Systematisch screenen op aandacht en executieve functies, zonder frequentie'] }
+    ],
+    lokaal: [
+      { kop: 'Elk jaar', bron: 'schema', wie: 'Revalidatiearts elders · doorlopend',
+        onderzoek: ['FMS jaarlijks'],
+        aandacht: ['Minimaal jaarlijks kort consult', 'Scoliosescreening (met kinderneuroloog)', 'SB-paspoort met actieplannen'] },
+      { kop: 'Eerste twee jaar', bron: 'richtlijn', wie: 'Bij meer ondersteuningsbehoefte in de ontwikkeling',
+        onderzoek: ['Overweeg de inzet van een extramuraal revalidatieteam en eerstelijns paramedici'],
+        aandacht: ['Therapeutische peutergroep of extra begeleiding op kinderdagverblijf of peuterspeelzaal overwegen', 'Verwijzing naar een (kinder)revalidatiecentrum in de buurt voor individueel vervolg en behandeling kan, als dat voor ouders regionaal makkelijker is', 'De zorgcoördinator houdt zicht op de overdracht van de aanbevelingen van het SB-team'] },
+      { kop: 'Vanaf 2 jaar', bron: 'richtlijn', wie: 'Revalidatiearts in de regio · bij complexe problematiek',
+        onderzoek: ['Zo nodig verwijzen voor medisch specialistische revalidatie in een revalidatieteam', 'Neemt die het kind in behandeling, dan is die hoofdbehandelaar van het revalidatieteam; communicatie met het SB-centrum is essentieel'],
+        aandacht: ['Geen frequentie genoemd'] },
+      { kop: 'Kinderfysiotherapeut', bron: 'richtlijn', wie: 'Vanaf 2 jaar · als er een kinderFT betrokken is',
+        onderzoek: ['Jaarlijks een motorische test passend bij leeftijd en niveau', 'Veldtesten voor fitheid, bij kinderen die lopen en die een rolstoel gebruiken'],
+        aandacht: ['Zo nodig verwijzen voor inspanningsanalyse in het expertisecentrum', 'Rolstoelvaardigheidstrainingen ter verbetering van de participatie'] },
+      { kop: 'Ergotherapie', bron: 'richtlijn', wie: 'Op verwijzing',
+        onderzoek: ['Zinvol als beoordeeld moet worden hoe het kind dagelijkse activiteiten zo zelfstandig mogelijk kan uitvoeren'],
+        aandacht: ['Ook bij vragen rond school, studiekeuze en werk'] },
+      { kop: 'Wat in het SB-centrum gebeurt', bron: 'schema', wie: 'Niet dubbel doen',
+        onderzoek: ['Revalidatiearts op 12 weken, 1, 4, 6, 12 en 17 jaar', 'ASIA op 6, 12 en 17 jaar', '3D-gangbeeldanalyse als uitgangsmeting op 4 jaar'],
+        aandacht: ['Op 6, 12 en 17 jaar ook de FMS'] }
+    ]
+  };
+
+  function reeks(van, tot) { var r = []; for (var i = van; i <= tot; i++) r.push(i); return r; }
+
+  // ===== Tijdlijn =====
+  // De eerste twee jaar krijgen twee keer zoveel ruimte, anders vallen 12 weken, 3, 6 en 9 maanden op elkaar.
+  var X0 = 22, X1 = 698, TOP = 104, RIJ = 60, EENH = 20;
+  var stap = (X1 - X0) / EENH;
+  function u(t) { return t <= 2 ? t * 2 : 4 + (t - 2); }
+  function x(t) { return X0 + u(t) * stap; }
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(naam, attr, tekst) {
+    var e = document.createElementNS(NS, naam);
+    Object.keys(attr || {}).forEach(function (k) { e.setAttribute(k, attr[k]); });
+    if (tekst) e.textContent = tekst;
+    return e;
+  }
+
+  function tekenLijn(svg, rijen, kopOnder, kopBoven) {
+    var onderkant = TOP + (rijen.length - 1) * RIJ + 26;
+    svg.setAttribute('viewBox', '0 0 720 ' + (onderkant + 44));
+    svg.appendChild(el('rect', { x: X0, y: 38, width: x(2) - X0, height: onderkant - 38, rx: 12, class: 'sbc-zone-onder' }));
+    svg.appendChild(el('rect', { x: x(2), y: 38, width: X1 - x(2), height: onderkant - 38, rx: 12, class: 'sbc-zone-boven' }));
+    svg.appendChild(el('text', { x: X0 + (x(2) - X0) / 2, y: 26, 'text-anchor': 'middle', class: 'sbc-zone-kop' }, kopOnder));
+    svg.appendChild(el('text', { x: x(2) + (X1 - x(2)) / 2, y: 26, 'text-anchor': 'middle', class: 'sbc-zone-kop zacht' }, kopBoven));
+    svg.appendChild(el('line', { x1: x(2), y1: 38, x2: x(2), y2: onderkant, class: 'sbc-grens' }));
+
+    rijen.forEach(function (r, i) {
+      var y = TOP + i * RIJ;
+      var naam = el('text', { x: X0 + 8, y: y - 20, class: 'sbc-rijnaam' }, r.naam);
+      svg.appendChild(naam);
+      svg.appendChild(el('line', { x1: X0, y1: y, x2: X1, y2: y, class: 'sbc-lijn' }));
+      if (r.balk) {
+        svg.appendChild(el('rect', { x: x(r.balk.van), y: y - 6, width: x(r.balk.tot) - x(r.balk.van), height: 12, rx: 6, class: 'sbc-balk' }));
+      }
+      (r.stippen || []).forEach(function (s) {
+        var straal = s.soort === 'groot' ? 7.5 : 5;
+        var klas = 'sbc-stip' + (s.soort === 'hol' ? ' hol' : s.soort === 'zacht' ? ' zacht' : '');
+        svg.appendChild(el('circle', { cx: x(s.t), cy: y, r: straal, class: klas }));
+      });
+    });
+
+    [0, 1, 2, 4, 6, 8, 10, 12, 14, 16, 18].forEach(function (a) {
+      svg.appendChild(el('text', { x: x(a), y: onderkant + 30, 'text-anchor': 'middle', class: 'sbc-as' }, String(a)));
+    });
+
+    svg.setAttribute('aria-label', 'Tijdlijn van 0 tot 18 jaar. ' + rijen.map(function (r) {
+      return r.naam + ' (' + r.noot + ')';
+    }).join('; ') + '.');
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function lijst(items) { return '<ul>' + items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'; }
+
+  function tekenMomenten(doel, momenten) {
+    doel.innerHTML = momenten.map(function (m) {
+      var merk = '<span class="sbc-bronmerk' + (m.bron === 'richtlijn' ? ' r' : '') + '">' + m.bron + '</span>';
+      var kopOnderzoek = m.bron === 'richtlijn' ? 'Wat' : 'Onderzoek';
+      var kopAandacht = m.bron === 'richtlijn' ? 'Verder' : 'Aandachtspunten';
+      return '<div class="sbc-moment"><h3>' + esc(m.kop) + merk + '</h3>' +
+        '<p class="sbc-wie">' + esc(m.wie) + '</p><dl>' +
+        '<dt>' + kopOnderzoek + '</dt><dd>' + lijst(m.onderzoek) + '</dd>' +
+        '<dt>' + kopAandacht + '</dt><dd>' + lijst(m.aandacht) + '</dd>' +
+        '</dl></div>';
+    }).join('');
+  }
+
+  tekenLijn(document.getElementById('sbcLijnCentrum'), TIJDLIJN.centrum, '0–2 jaar', '2 tot 18 jaar');
+  tekenLijn(document.getElementById('sbcLijnLokaal'), TIJDLIJN.lokaal, '0–2 jaar', '2 tot 18 jaar');
+  tekenMomenten(document.getElementById('sbcMomentenCentrum'), MOMENTEN.centrum);
+  tekenMomenten(document.getElementById('sbcMomentenLokaal'), MOMENTEN.lokaal);
+
+  // ===== Schakelen. Standaard het SB-centrum; #lokaal opent het andere tabblad. Niets bewaard. =====
+  var knoppen = Array.prototype.slice.call(document.querySelectorAll('.sbc-knop'));
+  function kies(naam, adresBijwerken) {
+    knoppen.forEach(function (k) {
+      var aan = k.getAttribute('data-paneel') === naam;
+      k.setAttribute('aria-selected', aan ? 'true' : 'false');
+      k.tabIndex = aan ? 0 : -1;
+      document.getElementById(k.getAttribute('aria-controls')).hidden = !aan;
+    });
+    if (adresBijwerken && history.replaceState) {
+      history.replaceState(null, '', naam === 'lokaal' ? '#lokaal' : location.pathname + location.search);
+    }
+  }
+  knoppen.forEach(function (k, i) {
+    k.addEventListener('click', function () { kies(k.getAttribute('data-paneel'), true); });
+    k.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var ander = knoppen[(i + 1) % knoppen.length];
+      ander.focus(); kies(ander.getAttribute('data-paneel'), true);
+    });
+  });
+  kies(location.hash === '#lokaal' ? 'lokaal' : 'centrum', false);
+  window.addEventListener('hashchange', function () { kies(location.hash === '#lokaal' ? 'lokaal' : 'centrum', false); });
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function (e) { console.log('SW niet geregistreerd:', e); });
+  });
+}
+function offlineStatus() { document.body.classList.toggle('is-offline', !navigator.onLine); }
+window.addEventListener('online', offlineStatus);
+window.addEventListener('offline', offlineStatus);
+offlineStatus();
+</script>
+</body>
+</html>
