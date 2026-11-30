@@ -94,6 +94,7 @@ const DEFAULT_CATS = [
       { label: '💪 Vijf armpatronen bij spasticiteit — en welke spieren erbij horen', url: 'doelspieren.html' },
     ] },
   { id: 'ortho-ok', label: 'Orthopedische operaties bij kinderen', scope: 'Ingrepen, timing, SEMLS — techniek en beeldmateriaal',
+    zoekwoorden: 'voet voetoperatie voetchirurgie orthopedische voetoperaties planovalgus platvoet pes planus pes planovalgus flexibele platvoet talonaviculaire subluxatie TN-subluxatie talonaviculair coxa pedis acetabulum pedis sinus tarsi subtalair artro-ereise artroereise arthroereisis subtalaire artro-ereise sinus-tarsi-implantaat Kalix PIT Stop PITStop PEEK calcaneusverlenging LCL subtalaire artrodese talonaviculaire artrodese heupchirurgie adductorentenotomie psoastenotomie',
     directLinks: [
       { label: '📘 FMS-richtlijn: Cerebrale parese bij kinderen', url: 'https://richtlijnendatabase.nl/richtlijn/spastische_cerebrale_parese_bij_kinderen' },
     ] },

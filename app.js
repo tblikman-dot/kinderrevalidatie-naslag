@@ -485,6 +485,62 @@ Overweeg herhaalde preventieve chirurgie als er na preventieve weke delen chirur
 
 <p><strong>Kanttekening bij de literatuur:</strong> de beschreven populaties verschillen sterk in leeftijd ten tijde van de operatie en follow-upduur. De systematische literatuuranalyse bevat studies over een veel oudere groep dan het Zweedse registercohort (H&auml;gglund, 2014); waarschijnlijk zijn de resultaten van preventieve chirurgie in dat cohort gunstiger dan uit de literatuuranalyse blijkt. In het CP-UP-register moest 12&ndash;15% van de pati&euml;nten geopereerd worden, waarvan 60% alleen weke delen chirurgie en 40% een combinatie met ossale chirurgie, bij een gemiddelde leeftijd van 5 jaar.</p>`
   },
+  {
+    id: 'voet-ae-1',
+    cat: 'ortho-ok',
+    html: `<h3>Voet: subtalaire artro-ereise (sinus-tarsi-implantaat) — indicatie bij talonaviculaire subluxatie</h3>
+<div class="bron">BRONNEN (samengevat, niet overgetypt): NICE Interventional procedures guidance IPG305, "Sinus tarsi implant insertion for mobile flatfoot"; StatPearls, "Subtalar Arthroereisis"; systematische review en meta-analyse LCL versus artro-ereise bij planovalgus bij CP (Frontiers in Pediatrics, 2024); systematische review en meta-analyse van de chirurgie van planovalgus bij CP, 58 studies (BMC Musculoskeletal Disorders, 2025); vergelijkende studie planovalgus-chirurgie bij lopende kinderen met CP (Journal of Children's Orthopaedics, 2012); productgegevens Kalix II (FDA GUDID) en PIT'Stop (fabrikant). In de FMS-richtlijn Cerebrale parese bij kinderen geen aparte module over deze ingreep gevonden (gezocht november 2026). <strong>Zekerheid laag:</strong> het bewijs bestaat uit kleine, vooral retrospectieve series.</div>
+
+<p><strong>Wat het is</strong></p>
+<ul>
+<li>Een implantaat in de sinus tarsi dat het naar voren, naar beneden en naar mediaal kantelen van de talus blokkeert. Overmatige pronatie (eversie) van de achtervoet wordt geremd; supinatie blijft vrij. <strong>Geen artrodese</strong>: het gewricht blijft beweeglijk.</li>
+<li>Voorbeelden: <strong>Kalix</strong> (titaniumlegering met polyethyleen huls) en <strong>PIT'Stop</strong> (PEEK, niet zichtbaar op de r&ouml;ntgenfoto).</li>
+</ul>
+
+<p><strong>Waar het past bij talonaviculaire subluxatie</strong></p>
+<ul>
+<li>Bij een planovalgusvoet subluxeert de talus naar mediaal ten opzichte van het naviculare, met de calcaneus in valgus.</li>
+<li>Artro-ereise is een optie alleen als de voet <strong>flexibel</strong> is: de boog verdwijnt pas bij belasten en komt terug op de tenen of bij manipulatie (NICE).</li>
+<li>Bij CP is het implantaat het meest effectief bij een niet-rigide voet waarbij een redelijke spierbalans haalbaar is. Is de deformiteit rigide of is die balans niet haalbaar, dan wordt het afgeraden (studie met Sta-Peg-implantaat bij CP).</li>
+<li>Een ernstige en rigide planovalgus bij CP werd in een vergelijkende studie goed behandeld met een subtalaire artrodese; mildere deformiteit met een calcaneusverlenging (J Child Orthop 2012).</li>
+</ul>
+
+<p><strong>Indicaties zoals beschreven</strong></p>
+<ul>
+<li>Symptomatische flexibele platvoet waarbij de boog te corrigeren is, als losse ingreep of samen met een peesingreep (StatPearls).</li>
+<li>Als aanvullende ingreep bij andere voetcorrecties (StatPearls).</li>
+<li>Eerst conservatief: zolen/orthesen en fysiotherapie zijn bij kinderen en jongvolwassenen de gangbare behandeling (NICE).</li>
+<li>Platvoet op jonge leeftijd is fysiologisch en corrigeert vaak vanzelf tot ongeveer 10 jaar (StatPearls). Een blijvende platvoet past bij neuromusculaire aandoeningen, skeletdysplasie of ligamentaire laxiteit (NICE).</li>
+</ul>
+
+<p><strong>Contra-indicaties (StatPearls)</strong></p>
+<ul>
+<li>Instabiel midtarsaal gewricht.</li>
+<li>Artrose van het subtalaire of midtarsale gewricht.</li>
+<li>Rigide equinus. Artro-ereise beperkt de subtalaire beweging maar lost een equinus niet op en kan de klachten dan verergeren &mdash; de equinus moet apart aangepakt worden.</li>
+</ul>
+
+<p><strong>Bij CP: wat het bewijs laat zien</strong></p>
+<ul>
+<li>De studies met artro-ereise bij CP gingen over <strong>lopende kinderen met een flexibele voet</strong>, vooral GMFCS I&ndash;III (Front Pediatr 2024).</li>
+<li>Een calcaneusverlenging (LCL) corrigeerde de talonaviculaire bedekkingshoek meer dan artro-ereise (8,1&ndash;42,1&deg; tegen 8,0&ndash;30,7&deg;). Artro-ereise gaf wel <strong>meer heroperaties en implantaatproblemen</strong> (Front Pediatr 2024).</li>
+<li>Geen enkele techniek is aantoonbaar de beste. Artro-ereise gaf de meeste implantaatcomplicaties: migratie, luxatie en pijn in de sinus tarsi, die vaak verdwijnt na verwijderen van het implantaat. Zekerheid van het bewijs voor artro-ereise: zeer laag (BMC Musculoskelet Disord 2025).</li>
+<li>De review van 2025 geeft <strong>geen</strong> selectiecriteria voor artro-ereise naar GMFCS, leeftijd, ernst of mate van talonaviculaire subluxatie. De ingrepen werden vooral rond 11&ndash;12 jaar gedaan.</li>
+</ul>
+
+<p><strong>Complicaties en verwijderen</strong></p>
+<ul>
+<li>Complicaties 4,8&ndash;18,6%; verwijdering van het implantaat 7,1&ndash;19,3% (StatPearls). In de NICE-series liep de verwijdering uiteen van &lt; 1% tot 39% van de voeten; in &eacute;&eacute;n serie van 54 pati&euml;nten trad bij 9% van de voeten extrusie op na 1 jaar.</li>
+<li>Bij kinderen moet het implantaat soms verwijderd worden; het moment verschilt (NICE). In de literatuur blijft het meestal minstens 2 jaar zitten; een vaste termijn is er niet (StatPearls).</li>
+</ul>
+
+<p><strong>Niet in de bronnen</strong></p>
+<ul>
+<li>Een leeftijdsgrens voor de ingreep.</li>
+<li>Een afkapwaarde voor de talonaviculaire bedekkingshoek of de mate van subluxatie.</li>
+<li>Een GMFCS-grens.</li>
+</ul>`
+  },
 ];
 
 const STORAGE_BLOKKEN = 'krnToegepasteBlokken';
