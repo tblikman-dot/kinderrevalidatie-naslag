@@ -16,6 +16,8 @@ const DEFAULT_CATS = [
       { label: '📋 Controles bij CP — metingen per leeftijd, heup per GMFCS (UMCG + richtlijn)', url: 'cp-controles.html', kort: 'Controles bij CP', icoon: '📋', groep: 'cp',
         zoek: 'controle controles onderzoek jaarlijks per jaar tweemaal GMFM SLO handfunctie handfunctietest leeftijd 6 jaar 18 jaar cerebrale parese CP UMCG richtlijn verplicht schema poliklinisch per moment heupscreening X-bekken migratiepercentage MP GMFCS MACS CFCS indicator dossier scoliose Cobb 15 graden transitie vroeg traject 3 maanden skeletrijpheid Winters Gage Hicks' },
       { label: '🦴 Scoliose bij CP', url: 'scoliose.html#cp' },
+      { label: '🎯 GAS-doelen voor het CP-register (GAS light)', url: 'gas-light.html', kort: 'GAS-doelen CP-register', icoon: '🎯', groep: 'cp',
+        zoek: 'gas goal attainment scaling doelen doelstellingen CP-register register GAS light vaardigheid stoornis uitgangssituatie beoogd doel verminderen pijn behoud ROM spasticiteit dystonie looppatroon heupluxatie' },
       { label: '📘 FMS-richtlijn: Cerebrale parese bij kinderen', url: 'https://richtlijnendatabase.nl/richtlijn/spastische_cerebrale_parese_bij_kinderen' },
     ] },
   { id: 'heup', label: 'Heupscreening bij CP', scope: 'Preventie heupluxatie — migratiepercentage, GMFCS-gebaseerd schema',

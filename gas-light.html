@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>GAS-doelen voor het CP-register</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbfbfd">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KR Naslag">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background: var(--papier); }
+  .gas-wrap { max-width: 820px; margin: 0 auto; padding: 22px 18px 70px; font-family: system-ui, sans-serif; }
+  .gas-label { display: inline-block; margin: 0 0 12px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); background: var(--accent-zacht); padding: 5px 11px; border-radius: 20px; }
+  .gas-wrap h1 { font-size: clamp(26px, 4.6vw, 36px); line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.03em; }
+  .gas-intro { font-size: 15.5px; line-height: 1.55; color: var(--muted); margin: 0 0 16px; max-width: 62ch; }
+  .gas-vlag { font-size: 14px; line-height: 1.55; background: var(--vlag-vlak, #fdf3dd); color: var(--vlag-inkt, #6b4e06); border-radius: 14px; padding: 13px 16px; margin-bottom: 18px; }
+  .gas-vlag strong { display: block; margin-bottom: 2px; }
+
+  .gas-doel { background: var(--paneel); border: 1px solid var(--lijn); border-radius: 18px; box-shadow: var(--schaduw); padding: 18px 18px 16px; margin-bottom: 14px; }
+  .gas-doel h2 { font-size: 17px; margin: 0 0 12px; letter-spacing: -0.01em; }
+  .gas-veld { display: block; margin: 12px 0 0; }
+  .gas-veld > span { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+  .gas-veld select, .gas-veld input[type=text], .gas-veld input[type=number], .gas-veld textarea {
+    width: 100%; font: inherit; font-size: 15px; color: var(--inkt); background: var(--papier);
+    border: 1px solid var(--lijn); border-radius: 10px; padding: 9px 11px; }
+  .gas-veld textarea { min-height: 62px; resize: vertical; line-height: 1.45; }
+  .gas-veld select:focus, .gas-veld input:focus, .gas-veld textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,102,204,.14); }
+  .gas-hint { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+  .gas-sub { margin-top: 10px; padding: 12px; background: var(--paneel-2, #f5f5f7); border-radius: 12px; }
+  .gas-sub[hidden] { display: none; }
+  .gas-checks { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; }
+  .gas-checks label { font-size: 14px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .gas-rij { display: flex; gap: 10px; }
+  .gas-rij > * { flex: 1; min-width: 0; }
+
+  .gas-uit { margin-top: 26px; border-top: 1px solid var(--lijn); padding-top: 18px; }
+  .gas-uit h2 { font-size: 17px; margin: 0 0 6px; }
+  .gas-knoprij { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+  .gas-knop { font: inherit; font-size: 14.5px; font-weight: 600; padding: 9px 16px; border-radius: 980px; border: 1px solid var(--lijn); background: var(--paneel); color: var(--inkt); cursor: pointer; }
+  .gas-knop.primair { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .gas-status { font-size: 13px; color: var(--muted); min-height: 16px; }
+  #gasEpic { width: 100%; min-height: 210px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.5; white-space: pre; background: var(--paneel); border: 1px solid var(--lijn); border-radius: 12px; padding: 12px; color: var(--inkt); }
+</style>
+</head>
+<body>
+<div class="offline-balk">Geen internet — deze pagina werkt gewoon door.</div>
+
+<header class="topbar">
+  <div class="topbar-title">GAS-doelen CP-register</div>
+</header>
+
+<div class="gas-wrap">
+  <span class="gas-label">CP-register · GAS light</span>
+  <h1>GAS-doelen voor het CP-register</h1>
+  <p class="gas-intro">Maximaal drie doelen. Per doel: het vaardigheidsniveau, het stoornisniveau, de uitgangssituatie (GAS -2) en het beoogde doel (GAS 0). Onderaan staat de tekst voor Epic.</p>
+
+  <div class="gas-vlag">
+    <strong>Geen patiëntgegevens invullen</strong>
+    Deze pagina staat op een openbare site. Vul geen naam, geboortedatum of patiëntnummer in. Wat je hier invult wordt nergens bewaard; bij het herladen van de pagina is het weg.
+  </div>
+
+  <div id="gasDoelen"></div>
+
+  <section class="gas-uit">
+    <h2>Tekst voor Epic</h2>
+    <p class="gas-hint">Zonder opmaak, zodat hij zonder schade in het dossier te plakken is. Alleen ASCII, geen opsommingstekens.</p>
+    <div class="gas-knoprij">
+      <button class="gas-knop primair" id="gasKopieer" type="button">Kopiëren</button>
+      <button class="gas-knop" id="gasWis" type="button">Alles leegmaken</button>
+      <span class="gas-status" id="gasStatus"></span>
+    </div>
+    <textarea id="gasEpic" readonly spellcheck="false" aria-label="Tekst voor Epic"></textarea>
+  </section>
+</div>
+
+<script src="epictekst.js"></script>
+<script src="indeling.js"></script>
+<script src="kern.js"></script>
+<script src="palet.js"></script>
+<script src="inhoud.js"></script>
+<script>
+(function () {
+  // De keuzes zoals ze voor het CP-register zijn vastgelegd. Niets is verzonnen:
+  // wat hier niet staat, komt niet op het scherm.
+  var VAARDIGHEID = ['verbeteren lopen', 'verbeteren verzorging', 'verbeteren transfer', 'verbeteren zitten'];
+  var STOORNIS = [
+    { id: 'pijn', tekst: 'verminderen pijn' },
+    { id: 'rom', tekst: 'behoud ROM' },
+    { id: 'spasticiteit', tekst: 'verminderen spasticiteit' },
+    { id: 'dystonie', tekst: 'verminderen dystonie' },
+    { id: 'loop', tekst: 'verbeteren looppatroon' },
+    { id: 'luxatie', tekst: 'tegengaan heupluxatie' }
+  ];
+  var PIJN_LOC = ['linker voet', 'rechter voet', 'enkel', 'onderbeen', 'knie', 'bovenbeen', 'heup', 'andere'];
+  var ROM_GEW = ['linker enkel dorsaal flexie', 'rechter enkel dorsaal flexie', 'knie extensie',
+    'heup extensie', 'heup abductie', 'heup exorotatie', 'andere'];
+  var SPIEREN = ['hamstrings', 'RF', 'adductoren', 'GC', 'SO'];
+  var LOOP = ['verminderen knieflexie', 'verbeteren voetcontact', 'verminderen endorotatie/adductie in de heup',
+    'verbeteren voet clearance', 'anders'];
+
+  var DOELEN = 3;
+  var h = function (s) { return String(s).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  function opties(lijst, leeg) {
+    return '<option value="">' + leeg + '</option>' + lijst.map(function (o) {
+      return '<option value="' + h(o) + '">' + h(o) + '</option>'; }).join('');
+  }
+  function checks(naam, lijst) {
+    return '<div class="gas-checks">' + lijst.map(function (o) {
+      return '<label><input type="checkbox" data-naam="' + naam + '" value="' + h(o) + '"> ' + h(o) + '</label>';
+    }).join('') + '</div>';
+  }
+
+  function kaart(n) {
+    var sn = 'd' + n;
+    return '<section class="gas-doel" id="' + sn + '">' +
+      '<h2>Doel ' + n + '</h2>' +
+      '<label class="gas-veld"><span>Vaardigheidsniveau</span>' +
+        '<select data-veld="vaardigheid" data-doel="' + n + '">' + opties(VAARDIGHEID, '— kies (of laat leeg als dit doel er niet is) —') + '</select></label>' +
+      '<label class="gas-veld"><span>Stoornisniveau</span>' +
+        '<select data-veld="stoornis" data-doel="' + n + '">' + opties(STOORNIS.map(function (s) { return s.tekst; }), '— kies —') + '</select></label>' +
+
+      '<div class="gas-sub" data-sub="pijn" data-doel="' + n + '" hidden>' +
+        '<label class="gas-veld"><span>Locatie van de pijn</span><select data-veld="pijnloc">' + opties(PIJN_LOC, '— kies —') + '</select></label>' +
+        '<label class="gas-veld"><span>Huidige pijnscore (0 tot 10)</span><select data-veld="pijnscore">' +
+          '<option value="">— kies —</option>' + [0,1,2,3,4,5,6,7,8,9,10].map(function (i) { return '<option>' + i + '</option>'; }).join('') +
+        '</select></label></div>' +
+
+      '<div class="gas-sub" data-sub="rom" data-doel="' + n + '" hidden>' +
+        '<label class="gas-veld"><span>Welk gewricht</span><select data-veld="romgew">' + opties(ROM_GEW, '— kies —') + '</select></label></div>' +
+
+      '<div class="gas-sub" data-sub="spasticiteit" data-doel="' + n + '" hidden>' +
+        '<label class="gas-veld"><span>Welke kant</span><select data-veld="spierkant">' +
+          '<option value="">— kies —</option><option>linker</option><option>rechter</option></select></label>' +
+        '<span class="gas-veld" style="display:block"><span>Welke spier(en)</span>' + checks('spier', SPIEREN) + '</span></div>' +
+
+      '<div class="gas-sub" data-sub="loop" data-doel="' + n + '" hidden>' +
+        '<span class="gas-veld" style="display:block"><span>Welke kenmerken</span>' + checks('loop', LOOP) + '</span>' +
+        '<label class="gas-veld" data-anders hidden><span>Welk kenmerk (anders)</span><input type="text" data-veld="loopanders" placeholder="bijv. zelf te omschrijven kenmerk"></label></div>' +
+
+      '<label class="gas-veld"><span>Uitgangssituatie (GAS -2)</span>' +
+        '<textarea data-veld="gas2" placeholder="Hoe het nu is, in eigen woorden."></textarea>' +
+        '<div class="gas-hint">Geen naam, geboortedatum of patiëntnummer.</div></label>' +
+      '<label class="gas-veld"><span>Beoogd doel (GAS 0)</span>' +
+        '<textarea data-veld="gas0" placeholder="Wat je met dit doel wilt bereiken."></textarea>' +
+        '<div class="gas-hint">Geen naam, geboortedatum of patiëntnummer.</div></label>' +
+    '</section>';
+  }
+
+  var wrap = document.getElementById('gasDoelen');
+  var html = '';
+  for (var n = 1; n <= DOELEN; n++) html += kaart(n);
+  wrap.innerHTML = html;
+
+  function waarde(sec, veld) {
+    var el = sec.querySelector('[data-veld="' + veld + '"]');
+    return el ? el.value.trim() : '';
+  }
+  function gekozen(sec, naam) {
+    return Array.prototype.map.call(sec.querySelectorAll('input[data-naam="' + naam + '"]:checked'),
+      function (c) { return c.value; });
+  }
+
+  // Alleen de deelvelden tonen die bij de gekozen stoornis horen.
+  function toonSub(sec) {
+    var st = waarde(sec, 'stoornis');
+    sec.querySelectorAll('[data-sub]').forEach(function (d) {
+      var naam = STOORNIS.filter(function (s) { return s.tekst === st; })[0];
+      d.hidden = !(naam && naam.id === d.getAttribute('data-sub'));
+    });
+    var anders = sec.querySelector('[data-anders]');
+    if (anders) anders.hidden = gekozen(sec, 'loop').indexOf('anders') === -1;
+  }
+
+  function regels(sec, n) {
+    var v = waarde(sec, 'vaardigheid');
+    if (!v) return [];
+    var st = waarde(sec, 'stoornis');
+    var out = ['DOEL ' + n + ': ' + v + '.'];
+    var detail = '';
+    if (st === 'verminderen pijn') {
+      detail = ' Locatie: ' + (waarde(sec, 'pijnloc') || 'niet ingevuld') +
+        '. Huidige pijnscore: ' + (waarde(sec, 'pijnscore') || 'niet ingevuld') + ' van 10.';
+    } else if (st === 'behoud ROM') {
+      detail = ' Gewricht: ' + (waarde(sec, 'romgew') || 'niet ingevuld') + '.';
+    } else if (st === 'verminderen spasticiteit') {
+      var sp = gekozen(sec, 'spier').join(', ');
+      detail = ' Kant: ' + (waarde(sec, 'spierkant') || 'niet ingevuld') + '. Spier(en): ' + (sp || 'niet ingevuld') + '.';
+    } else if (st === 'verbeteren looppatroon') {
+      var lk = gekozen(sec, 'loop').map(function (k) {
+        return k === 'anders' && waarde(sec, 'loopanders') ? 'anders: ' + waarde(sec, 'loopanders') : k;
+      });
+      detail = ' Kenmerken: ' + (lk.join(', ') || 'niet ingevuld') + '.';
+    }
+    out.push('Stoornisniveau: ' + (st || 'niet ingevuld') + '.' + detail);
+    out.push('GAS -2 (uitgangssituatie): ' + (waarde(sec, 'gas2') || 'niet ingevuld'));
+    out.push('GAS 0 (beoogd doel): ' + (waarde(sec, 'gas0') || 'niet ingevuld'));
+    return out;
+  }
+
+  function bijwerken() {
+    var regelsAll = [];
+    var secs = wrap.querySelectorAll('.gas-doel');
+    secs.forEach(function (sec, i) {
+      toonSub(sec);
+      var r = regels(sec, i + 1);
+      if (r.length) regelsAll.push.apply(regelsAll, r.concat(['']));
+    });
+    var tekst = regelsAll.length ? ['GAS-DOELEN (CP-REGISTER, GAS light)', ''].concat(regelsAll).join('\n').replace(/\n+$/, '') : '';
+    document.getElementById('gasEpic').value = naarAscii(tekst);
+  }
+
+  wrap.addEventListener('input', bijwerken);
+  wrap.addEventListener('change', bijwerken);
+
+  document.getElementById('gasKopieer').addEventListener('click', function () {
+    var t = document.getElementById('gasEpic').value;
+    var st = document.getElementById('gasStatus');
+    if (!t) { st.textContent = 'Vul eerst een doel in.'; return; }
+    function klaar() { st.textContent = 'Gekopieerd.'; }
+    function mis() { st.textContent = 'Kopiëren lukte niet; selecteer de tekst zelf.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(klaar, mis);
+    else mis();
+    setTimeout(function () { st.textContent = ''; }, 2500);
+  });
+
+  document.getElementById('gasWis').addEventListener('click', function () {
+    wrap.querySelectorAll('select').forEach(function (s) { s.value = ''; });
+    wrap.querySelectorAll('input[type=text]').forEach(function (i) { i.value = ''; });
+    wrap.querySelectorAll('input[type=checkbox]').forEach(function (c) { c.checked = false; });
+    wrap.querySelectorAll('textarea').forEach(function (t) { t.value = ''; });
+    bijwerken();
+  });
+
+  bijwerken();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function (e) { console.log('SW niet geregistreerd:', e); });
+  });
+}
+function offlineStatus() { document.body.classList.toggle('is-offline', !navigator.onLine); }
+window.addEventListener('online', offlineStatus);
+window.addEventListener('offline', offlineStatus);
+offlineStatus();
+</script>
+</body>
+</html>
