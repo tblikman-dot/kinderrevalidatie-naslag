@@ -108,6 +108,8 @@
   }
   .cpc-bron p { margin: 0 0 8px; }
   .cpc-bron strong { color: var(--inkt); }
+  .cpc-score { width: 96px; font: inherit; font-size: 15px; padding: 6px 8px; border: 1px solid var(--lijn); border-radius: 8px; text-align: right; background: var(--papier); color: var(--inkt); }
+  .cpc-mobiliteit-nota { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; line-height: 1.45; }
   .cpc-bron a { color: var(--accent); }
 </style>
 </head>
@@ -147,6 +149,16 @@
 
   <h2>Per moment</h2>
   <div class="cpc-momenten" id="cpcMomenten"></div>
+
+  <h2>Functionele mobiliteit</h2>
+  <div class="cpc-regel cpc-mobiliteit" style="margin-bottom:18px">
+    <h2>Aangepaste classificatie van Hoffer</h2>
+    <p class="cpc-mobiliteit-nota" style="margin:0 0 6px">Schaal voor functionele mobiliteit: score per loopafstand.</p>
+    <div class="cpc-rij"><span>Loopafstand 5 meter</span><input class="cpc-score" type="text" aria-label="Score loopafstand 5 meter" placeholder="score" autocomplete="off"></div>
+    <div class="cpc-rij"><span>Loopafstand 50 meter</span><input class="cpc-score" type="text" aria-label="Score loopafstand 50 meter" placeholder="score" autocomplete="off"></div>
+    <div class="cpc-rij"><span>Loopafstand 500 meter</span><input class="cpc-score" type="text" aria-label="Score loopafstand 500 meter" placeholder="score" autocomplete="off"></div>
+    <p class="cpc-mobiliteit-nota"><strong>Geen patiëntgegevens invullen.</strong> De scores worden niet bewaard; bij het herladen van de pagina zijn ze weg. Bron: de aangepaste classificatie zoals de behandelend arts die heeft aangeleverd, overgetypt uit het gesprek. De scoreschaal zelf staat niet in deze pagina.</p>
+  </div>
 
   <h2>Let op</h2>
   <div class="cpc-let-op">

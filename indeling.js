@@ -14,7 +14,7 @@ const DEFAULT_CATS = [
     directLinks: [
       { label: '🧒 GMFCS per leeftijdsband', url: 'gmfcs.html', kort: 'GMFCS per leeftijd', icoon: '🧒', groep: 'cp' },
       { label: '📋 Controles bij CP — metingen per leeftijd, heup per GMFCS (UMCG + richtlijn)', url: 'cp-controles.html', kort: 'Controles bij CP', icoon: '📋', groep: 'cp',
-        zoek: 'controle controles onderzoek jaarlijks per jaar tweemaal GMFM SLO handfunctie handfunctietest leeftijd 6 jaar 18 jaar cerebrale parese CP UMCG richtlijn verplicht schema poliklinisch per moment heupscreening X-bekken migratiepercentage MP GMFCS MACS CFCS indicator dossier scoliose Cobb 15 graden transitie vroeg traject 3 maanden skeletrijpheid Winters Gage Hicks' },
+        zoek: 'functionele mobiliteit Hoffer loopafstand 5 meter 50 meter 500 meter loopvaardigheid controle controles onderzoek jaarlijks per jaar tweemaal GMFM SLO handfunctie handfunctietest leeftijd 6 jaar 18 jaar cerebrale parese CP UMCG richtlijn verplicht schema poliklinisch per moment heupscreening X-bekken migratiepercentage MP GMFCS MACS CFCS indicator dossier scoliose Cobb 15 graden transitie vroeg traject 3 maanden skeletrijpheid Winters Gage Hicks' },
       { label: '🦴 Scoliose bij CP', url: 'scoliose.html#cp' },
       { label: '🎯 GAS-doelen voor het CP-register (GAS light)', url: 'gas-light.html', kort: 'GAS-doelen CP-register', icoon: '🎯', groep: 'cp',
         zoek: 'gas goal attainment scaling doelen doelstellingen CP-register register GAS light vaardigheid stoornis uitgangssituatie beoogd doel verminderen pijn behoud ROM spasticiteit dystonie looppatroon heupluxatie' },
