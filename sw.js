@@ -4,12 +4,11 @@
 // die je hebt gezien.
 //
 // Let op bij wijzigen: verhoog CACHE_VERSIE, anders blijven oude bestanden hangen.
-const CACHE_VERSIE = 'krn-v112';
+const CACHE_VERSIE = 'krn-v113';
 
 const APP_BESTANDEN = [
   './',
   './index.html',
-  './claude-code.html',
   './feedback.html',
   './kpb-supervisie.html',
   './indeling.js',

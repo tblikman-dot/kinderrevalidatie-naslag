@@ -590,6 +590,28 @@ let links = {};         // { catId: [ {url, titel, ts} ] }
 let activeId = null;
 let saveTimer = null;
 
+// Het onderwerp over het onderhoud van de app zelf is vervallen. Wie de app al
+// eerder opende heeft het nog in zijn bewaarde lijst staan; uit de code halen is
+// dus niet genoeg. Staat er iets eigens in (notitie, video, link of foto), dan
+// blijft het onderwerp staan en gaat alleen de knop naar de verdwenen pagina weg.
+function ruimVervallenOnderwerpOp() {
+  const i = categories.findIndex(c => c.id === 'appzelf');
+  if (i === -1) return false;
+  const heeftInhoud = ['krnNotes', 'krnVideos', 'krnLinks', 'krnFotoIndex'].some(sleutel => {
+    try {
+      const v = (JSON.parse(localStorage.getItem(sleutel)) || {}).appzelf;
+      return Array.isArray(v) ? v.length > 0
+        : typeof v === 'string' && v.replace(/<[^>]*>|&nbsp;/g, '').trim() !== '';
+    } catch (e) { return true; }   // onleesbaar: niets weggooien
+  });
+  if (!heeftInhoud) { categories.splice(i, 1); return true; }
+  if (!categories[i].directLinks && !categories[i].zoekwoorden) return false;
+  delete categories[i].directLinks;
+  delete categories[i].zoekwoorden;
+  categories[i].scope = '';
+  return true;
+}
+
 function loadState() {
   try {
     const c = localStorage.getItem(STORAGE_CATS);
@@ -608,6 +630,8 @@ function loadState() {
   // voorheen altijd van de code — nieuwe onderwerpen bleven dan onzichtbaar).
   // Nieuwe standaardcategorieën worden ingevoegd op hun plek uit DEFAULT_CATS;
   // zelf toegevoegde categorieën blijven staan waar ze staan.
+  if (ruimVervallenOnderwerpOp()) catsChanged = true;
+
   const aanwezig = new Set(categories.map(c => c.id));
   DEFAULT_CATS.forEach((def, defIdx) => {
     if (aanwezig.has(def.id)) return;

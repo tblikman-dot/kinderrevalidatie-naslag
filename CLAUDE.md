@@ -68,7 +68,7 @@ framework: losse HTML-pagina's, één `style.css`, één `app.js`.
 - Eén pagina is één bestand: eigen `<style>`, eigen `<script>`, geen gedeelde JS-modules behalve
   de data-bestanden.
 - **CSS-prefix per pagina** om botsingen te voorkomen: `do-` (dosering), `rcp-`/`ro-`, `bd-`,
-  `mdo-` (MDO-notitie), `kro-` (KRO-spreekuur), `cc-` (claude-code), `nb-` (neurogene blaas),
+  `mdo-` (MDO-notitie), `kro-` (KRO-spreekuur), `nb-` (neurogene blaas),
   `krn-` (de gedeelde kern: balk, palet, inhoud),
   `mt-`. Nieuwe pagina:
   nieuwe prefix.

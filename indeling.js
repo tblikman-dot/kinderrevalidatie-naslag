@@ -123,11 +123,6 @@ const DEFAULT_CATS = [
       { label: '📋 KPB supervisie geven — waar beoordeel ik de PA op?', url: 'kpb-supervisie.html', kort: 'KPB supervisie (PA)', icoon: '📋', groep: 'opleiden',
         zoek: 'kpb korte praktijkbeoordeling supervisie geven pa physician assistant student-pa aios beoordelen beoordeling formulier sepa epa niveau 5 bekwaamheid bejegening coachende houding' },
     ] },
-  { id: 'appzelf', label: 'De app zelf onderhouden', scope: "Claude Code-commando's en werkafspraken",
-    zoekwoorden: 'claude code commando slash command init plan clear compact rewind diff resume model help CLAUDE.md projectcontext sessie geheugen samenvatten terugdraaien wijzigingen tonen hervatten model wisselen service worker cache versie ophogen sw.js app.js zoekwoorden tests alles.sh github repo commit push ontwikkelen onderhoud werkafspraken bron vermelden geen patientgegevens',
-    directLinks: [
-      { label: '\u2328\uFE0F Commando\u2019s die ik het meest gebruik', url: 'claude-code.html', kort: 'Claude Code-commando\u2019s', icoon: '\u2328\uFE0F', groep: 'app' },
-    ] },
 ];
 
 // De groepen waarin de hulpmiddelen getoond worden, in deze volgorde.
@@ -138,5 +133,4 @@ const HM_GROEPEN = [
   { id: 'zenuw', naam: 'Zenuw & niveau' },
   { id: 'ok',    naam: 'Rondom een operatie' },
   { id: 'opleiden', naam: 'Opleiden' },
-  { id: 'app',   naam: 'De app zelf' },
 ];

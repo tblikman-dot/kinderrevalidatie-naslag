@@ -10,7 +10,7 @@ PAGINAS=["index.html","dosering.html","rcp-spieren.html","rotatie.html",
          "metatarsus.html","heupecho.html","heupfoto.html","groeisturing.html","epifysiodese.html",
          "beslisboom-heup.html","gmfcs.html","doelspieren.html","spasticiteit-dystonie.html",
          "myotomen.html","zenuwen.html","zenuwherstel.html","beenlengte.html","heupdysplasie.html",
-         "hipscreen.html","tetheredcord.html","neurogene-blaas.html","ddh-stroomschema.html","claude-code.html",
+         "hipscreen.html","tetheredcord.html","neurogene-blaas.html","ddh-stroomschema.html",
          "echo-landmarks.html","feedback.html","kpb-supervisie.html","sb-controles.html","cp-controles.html","scoliose.html"]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=B)
@@ -57,7 +57,7 @@ with sync_playwright() as p:
     pg.goto("http://localhost:9052/index.html"); pg.wait_for_timeout(600)
     rijen=pg.locator("#hmLijst .hm-rij")
     check("hulpmiddelen op het startscherm", rijen.count()>=23, "| "+str(rijen.count()))
-    check("in groepen", pg.locator("#hmLijst .hm-groep").count()==7)
+    check("in groepen", pg.locator("#hmLijst .hm-groep").count()==6)
 
     # een knop in dit overzicht mag nooit naar een niet-bestaande pagina wijzen
     hrefs=[rijen.nth(i).get_attribute("href") for i in range(rijen.count())]
