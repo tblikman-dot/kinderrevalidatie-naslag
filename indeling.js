@@ -42,7 +42,7 @@ const DEFAULT_CATS = [
         kort: 'Emla-smeerinstructie', icoon: '🧴', groep: 'cp',
         zoek: 'emla creme verdoving prikken smeerinstructie insmeren folie briefje voor thuis ouders printen' },
       { label: '🩺 Echo landmarks — herkenningspunten op het echobeeld', url: 'echo-landmarks.html', kort: 'Echo landmarks', icoon: '🩺', groep: 'cp',
-        zoek: 'echo echogeleid echografie psoas iliacus pees heupgewricht rectus femoris vaatzenuwbundel probe transducer landmark herkenningspunt semitendinosus hamstrings semimembranosus adductor magnus biceps femoris nervus ischiadicus tuber ischiadicum epicondyl 30% 70%' },
+        zoek: 'echo echogeleid echografie psoas iliacus pees heupgewricht rectus femoris vaatzenuwbundel probe transducer landmark herkenningspunt semitendinosus hamstrings semimembranosus adductor magnus biceps femoris nervus ischiadicus tuber ischiadicum epicondyl 30% 70% video filmpje echovideo cryoneurolyse nervus tibialis obturatorius femoralis musculocutaneus zenuwblokkade proefblokkade adductor longus gracilis gastrocnemius soleus tibialis posterior flexor hallucis longus pronator teres flexor carpi ulnaris onderarm biceps brachii brachialis brachioradialis subscapularis' },
       { label: '📘 FMS-richtlijn: Cerebrale parese bij kinderen', url: 'https://richtlijnendatabase.nl/richtlijn/spastische_cerebrale_parese_bij_kinderen' },
     ] },
   { id: 'sedatie', label: 'Sedatie bij botulinetoxine-injecties', scope: 'Contra-indicaties / afweging sedatie vs. algehele narcose' },
