@@ -221,6 +221,9 @@
   }
   .kro-lijst { font-family: system-ui, sans-serif; font-size: 13px; line-height: 1.6; margin: 4px 0; }
   .kro-lijst div { padding: 2px 0; }
+  .kro-punten { font-family: system-ui, sans-serif; font-size: 13.5px; line-height: 1.55; margin: 6px 0 0; padding-left: 20px; }
+  .kro-punten li { padding: 4px 0; }
+  #kroVraagMail a { color: var(--accent); font-weight: 700; overflow-wrap: anywhere; }
   .kro-termijn {
     font-family: system-ui, sans-serif; font-size: 12.5px;
     color: #2d6a4f; font-weight: 700; margin: 4px 0;
@@ -251,7 +254,7 @@
   <p class="kro-intro">
     Het stroomschema van het kinderrevalidatie-orthopedie spreekuur, omgedraaid: niet vier
     pagina's doorzoeken, maar aangeven waar je staat en lezen wat er nú geregeld moet worden.
-    Alle regels komen letterlijk uit bijlage 1.
+    De regels komen letterlijk uit bijlage 1; wat daarna is toegevoegd, staat er apart bij.
   </p>
 
   <div class="kro-vlag">
@@ -264,6 +267,7 @@
     <button class="kro-tab aan" id="kroTabNu" type="button">Nu regelen</button>
     <button class="kro-tab" id="kroTabPlan" type="button">Planning</button>
     <button class="kro-tab" id="kroTabLijn" type="button">Tijdlijn</button>
+    <button class="kro-tab" id="kroTabVraag" type="button">Aanvragen</button>
   </div>
 
   <!-- ===================== NU REGELEN ===================== -->
@@ -376,6 +380,22 @@
         Hieronder het hele schema, in de volgorde van het document.
       </p>
       <div id="kroLijn"></div>
+    </section>
+  </div>
+
+  <!-- ===================== AANVRAGEN ===================== -->
+  <div id="kroVlakVraag" hidden>
+    <section class="kro-kaart">
+      <h2>Aanvragen en planning rond het KRO</h2>
+      <p class="kro-uitleg" id="kroVraagStand"></p>
+      <div class="kro-let" id="kroVraagMail"></div>
+      <h3>Lever dit aan bij een aanvraag</h3>
+      <ul class="kro-punten" id="kroVraagLijst"></ul>
+      <h3>Vooraf</h3>
+      <ul class="kro-punten" id="kroVraagVooraf"></ul>
+      <h3>Wie doet wat op het secretariaat</h3>
+      <ul class="kro-punten" id="kroVraagWie"></ul>
+      <div class="kro-noot" id="kroVraagNoot"></div>
     </section>
   </div>
 
@@ -877,12 +897,31 @@
     tekenPlan();
   });
 
+  // ---------- aanvragen ----------
+
+  (function tekenAanvragen() {
+    var A = D.aanvragen;
+    function punten(id, rij) {
+      el(id).innerHTML = rij.map(function (r) {
+        return '<li><strong>' + esc(r.kop) + '</strong>' + (r.tekst ? '<br>' + esc(r.tekst) : '') + '</li>';
+      }).join('');
+    }
+    el('kroVraagStand').textContent = 'Gewijzigde werkafspraak. Stand: ' + A.stand + '.';
+    el('kroVraagMail').innerHTML = '<strong>Alles via het algemene adres van het Medisch Stafsecretariaat</strong><br>' +
+      '<a href="mailto:' + esc(A.mail) + '">' + esc(A.mail) + '</a><br>' + esc(A.mailWaarom);
+    punten('kroVraagLijst', A.aanleveren);
+    punten('kroVraagVooraf', A.vooraf);
+    punten('kroVraagWie', A.verdeling);
+    el('kroVraagNoot').textContent = A.noot;
+  })();
+
   // ---------- tabs ----------
 
   var TABS = [
     { knop: 'kroTabNu', vlak: 'kroVlakNu' },
     { knop: 'kroTabPlan', vlak: 'kroVlakPlan' },
-    { knop: 'kroTabLijn', vlak: 'kroVlakLijn' }
+    { knop: 'kroTabLijn', vlak: 'kroVlakLijn' },
+    { knop: 'kroTabVraag', vlak: 'kroVlakVraag' }
   ];
   TABS.forEach(function (t) {
     el(t.knop).addEventListener('click', function () {

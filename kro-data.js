@@ -249,6 +249,32 @@
     }
   ];
 
+  // Werkafspraak over aanvragen, aangeleverd door de arts als tekst op 29-12-2026;
+  // staat niet in het stroomschema. In het bericht staan namen van medewerkers;
+  // die zijn weggelaten omdat deze pagina openbaar is.
+  var AANVRAGEN = {
+    stand: '29 december 2026',
+    mail: 'medischestafsecretariaat@cvr.umcg.nl',
+    mailWaarom: 'Zo houdt iedereen zicht op de binnenkomende aanvragen.',
+    aanleveren: [
+      { kop: 'Betrokken partijen bij het overleg' },
+      { kop: 'Gewenste duur van de afspraak, met alternatief', tekst: 'Bijvoorbeeld bij voorkeur 60 minuten, maar 45 minuten indien nodig.' },
+      { kop: 'Urgentie en eventuele deadline' },
+      { kop: 'Contactgegevens van externen', tekst: 'Indien van toepassing.' },
+      { kop: 'Mogelijkheden om ruimte te maken in de agenda’s', tekst: 'Geef bijvoorbeeld aan welke afspraken of momenten eventueel verschoven kunnen worden.' },
+      { kop: 'Duidelijke onderwerpregel in de mail', tekst: 'Bijvoorbeeld MDO pt. nummer en eventueel naam arts.' }
+    ],
+    vooraf: [
+      { kop: 'Lever de aanvraag zo compleet mogelijk aan', tekst: 'Denk waar mogelijk alvast mee over de planning.' },
+      { kop: 'Is afstemming nodig?', tekst: 'Regel die dan voordat je de aanvraag indient.' }
+    ],
+    verdeling: [
+      { kop: 'Medewerker 1', tekst: 'Structuur, basisplanning KR-artsen en afstemming van het schema van een van de artsen.' },
+      { kop: 'Medewerker 2', tekst: 'Ad-hocaanvragen, lopende zaken en afstemming van het schema van een andere arts.' }
+    ],
+    noot: 'Beiden doen dit naast hun eigen werkzaamheden. De namen staan hier niet, omdat deze pagina openbaar is.'
+  };
+
   // De termijnen die in het schema staan, zodat de app er data bij kan
   // uitrekenen. Elke regel noemt de bronzin waar hij vandaan komt; er wordt
   // geen termijn bijbedacht.
@@ -288,6 +314,7 @@
     klinimetrie: KLINIMETRIE,
     stappen: STAPPEN,
     termijnen: TERMIJNEN,
+    aanvragen: AANVRAGEN,
     // Let op bij het label: het zegt iets over het EERSTE consult, niet over de
     // stap waar het achter staat. Zonder "bij het 1e consult" erin leest
     // "KRO 2e consult: indicatie gesteld (indicatie nog niet gesteld)" als een

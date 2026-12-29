@@ -120,6 +120,14 @@ with sync_playwright() as p:
     def kies(naam, v): pg.check('input[name="%s"][value="%s"]' % (naam, v)); pg.wait_for_timeout(250)
     def taken(): return pg.inner_text("#kroTaken")
 
+    # ---------- aanvragen: werkafspraak, zonder namen ----------
+    pg.click("#kroTabVraag"); pg.wait_for_timeout(200)
+    vraag = pg.inner_text("#kroVlakVraag")
+    check("aanvragen: zes punten om aan te leveren", pg.locator("#kroVraagLijst li").count() == 6)
+    check("aanvragen: datum van de afspraak staat erbij", "29 december 2026" in vraag)
+    check("aanvragen: algemeen mailadres is een maillink",
+          pg.get_attribute("#kroVraagMail a", "href") == "mailto:medischestafsecretariaat@cvr.umcg.nl")
+
     # ---------- tijdlijn: elke bronzin letterlijk ----------
     print("--- tijdlijn ---")
     pg.click("#kroTabLijn"); pg.wait_for_timeout(300)
