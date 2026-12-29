@@ -167,10 +167,11 @@
     eerder ook is afgesproken. Controleer het tegen de richtlijn voordat je erop vertrouwt.
   </div>
   <div class="cpc-let-op">
-    <strong>GMFCS onder 2 jaar</strong>
-    De UMCG-afspraak meet de GMFCS onder 6 jaar twee keer per jaar. De landelijke richtlijn vindt
-    dat strikte classificatie met de GMFCS onder 2 jaar vermeden moet worden. Onder 2 jaar is het
-    niveau dus voorlopig.
+    <strong>GMFM is de meting, GMFCS het niveau</strong>
+    De GMFM is de test die je herhaalt; in de landelijke richtlijn is dat het meetinstrument van
+    eerste keus voor motorische vaardigheden, samen met de ambulantie-schaal van de PEDI. De GMFCS
+    is de classificatie van de ernst. Strikte classificatie met de GMFCS onder 2 jaar moet volgens
+    de richtlijn vermeden worden; onder 2 jaar is het niveau dus voorlopig.
   </div>
   <div class="cpc-let-op">
     <strong>Geen algemene controlefrequentie in de richtlijn</strong>
@@ -187,13 +188,13 @@
 
   <div class="cpc-bron">
     <p><strong>Bron UMCG:</strong> UMCG-richtlijn cerebrale parese, zoals de behandelend arts die
-    heeft aangeleverd: GMFCS, SLO en handfunctietest. Overgetypt uit dat gesprek, niet uit het
+    heeft aangeleverd: GMFM, SLO en handfunctietest. Overgetypt uit dat gesprek, niet uit het
     richtlijndocument zelf. De stippen geven alleen de frequentie aan, niet de precieze tijdstippen.</p>
     <p><strong>Bron richtlijn:</strong> richtlijn
     <a href="https://richtlijnendatabase.nl/richtlijn/spastische_cerebrale_parese_bij_kinderen" target="_blank" rel="noopener">Cerebrale parese bij kinderen</a>
     (VRA), beoordeeld op geldigheid 09-08-2024. Modules Screening ter preventie van heupluxatie
     (30-04-2018) met de bijlage Screeningsschema heupluxatie; Scoliose en Ernst CP en grof motorisch
-    functioneren (01-05-2015); Het vroege traject, Vormgeven van het zorgproces en Transitie
+    functioneren (01-05-2015); Meetinstrumenten voor motorische vaardigheden; Het vroege traject, Vormgeven van het zorgproces en Transitie
     (15-10-2024); en de bijlage Indicatoren. Samengevat uit de online modules, niet letterlijk
     overgetypt. De heupmomenten komen uit <code>heup-data.js</code>, hetzelfde bestand als de
     <a href="beslisboom-heup.html">Beslisboom heup</a>.</p>
@@ -215,7 +216,7 @@
   // ===== UMCG-metingen. Frequenties exact zoals aangeleverd. "SLO" en "handfunctietest" zijn
   // de termen van de UMCG-richtlijn en worden niet uitgeschreven. =====
   var METINGEN = [
-    { naam: 'GMFCS',           onder: { per: 2, tekst: '2x per jaar' }, boven: { per: 1, tekst: '1x per jaar' } },
+    { naam: 'GMFM',            onder: { per: 2, tekst: '2x per jaar' }, boven: { per: 1, tekst: '1x per jaar' } },
     { naam: 'SLO',             onder: { per: 2, tekst: '2x per jaar' }, boven: { per: 1, tekst: '1x per jaar' } },
     { naam: 'Handfunctietest', onder: { per: 1, tekst: '1x per jaar' }, boven: { per: 1, tekst: '1x per jaar' } }
   ];
@@ -231,10 +232,10 @@
       wat: ['1 jaar: start — lichamelijk onderzoek, CP-classificatie en X-bekken AP', '1½ jaar: re-evaluatie — lichamelijk onderzoek, CP-classificatie en X-bekken AP'],
       verder: ['Niet eerder dan 1 jaar starten', 'Bij elke foto het migratiepercentage van beide heupen'] },
     { kop: 'Tot 6 jaar', bron: 'UMCG', wie: 'Revalidatiearts poliklinisch',
-      wat: ['GMFCS 2x per jaar', 'SLO 2x per jaar', 'Handfunctietest 1x per jaar'],
-      verder: ['GMFCS onder 2 jaar alleen voorlopig (richtlijn)', 'Richtlijn: fase van motorische ontwikkeling t/m het 5e jaar'] },
+      wat: ['GMFM 2x per jaar', 'SLO 2x per jaar', 'Handfunctietest 1x per jaar'],
+      verder: ['Richtlijn: fase van motorische ontwikkeling t/m het 5e jaar'] },
     { kop: '6 tot 18 jaar', bron: 'UMCG', wie: 'Revalidatiearts poliklinisch',
-      wat: ['GMFCS 1x per jaar', 'SLO 1x per jaar', 'Handfunctietest 1x per jaar'],
+      wat: ['GMFM 1x per jaar', 'SLO 1x per jaar', 'Handfunctietest 1x per jaar'],
       verder: ['Richtlijn: fase van opbouw van kracht, conditie en vaardigheden (6 tot 10 à 12 jaar)'] },
     { kop: 'Elk jaar in het dossier', bron: 'richtlijn', wie: 'Kwaliteitsindicatoren, gemeten 1x per verslagjaar',
       wat: ['GMFCS, MACS en CFCS vermeld in het dossier (indicator vanaf 4 jaar)', 'Met kind en ouders afgestemde individuele behandeldoelen', 'Resultaat van behandeling: COPM vóór en na'],
@@ -324,7 +325,7 @@
     for (var a = 0; a <= JAREN; a += 2) {
       svg.appendChild(el('text', { x: x(a), y: onderkant + 30, 'text-anchor': 'middle', class: 'cpc-as' }, String(a)));
     }
-    svg.setAttribute('aria-label', 'Tijdlijn van 0 tot 18 jaar. GMFCS en SLO twee keer per jaar en de handfunctietest één keer per jaar tot 6 jaar, daarna alle drie één keer per jaar. Heup: ' +
+    svg.setAttribute('aria-label', 'Tijdlijn van 0 tot 18 jaar. GMFM en SLO twee keer per jaar en de handfunctietest één keer per jaar tot 6 jaar, daarna alle drie één keer per jaar. Heup: ' +
       (spoor ? H.schema[spoor].naam : 'nog geen GMFCS-niveau gekozen; start op 1 en 1½ jaar') +
       '. GMFCS, MACS en CFCS elk jaar in het dossier vanaf 4 jaar.');
   }

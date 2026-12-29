@@ -4,7 +4,7 @@
 // die je hebt gezien.
 //
 // Let op bij wijzigen: verhoog CACHE_VERSIE, anders blijven oude bestanden hangen.
-const CACHE_VERSIE = 'krn-v114';
+const CACHE_VERSIE = 'krn-v115';
 
 const APP_BESTANDEN = [
   './',
