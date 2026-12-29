@@ -126,6 +126,10 @@ with sync_playwright() as p:
     lijn = pg.inner_text("#kroLijn")
     for z in ZINNEN:
         check("letterlijk: " + z[:58], z in lijn)
+    # Toegevoegde afspraak, niet uit het schema: bij twee stappen, letterlijk.
+    TROMB = "<13 jaar geen tromboseprofylaxe."
+    check("tromboseprofylaxe staat bij twee stappen op de tijdlijn", lijn.count(TROMB) == 2,
+          "| " + str(lijn.count(TROMB)))
     check("titel van bijlage 1",
           "BIJLAGE 1: Tijdlijn Kinderrevalidatie Orthopedie spreekuur (KRO)"
           in pg.inner_text("#kroLijnKop"))

@@ -37,6 +37,11 @@
 //   4. Een kind van precies 4 jaar valt in de bron tussen "<4 jaar" en
 //      "> 4 jaar" in. Dat telt als "> 4 jaar", dus de Pedi CAT.
 //
+// TOEGEVOEGD, STAAT NIET IN HET STROOMSCHEMA: 'afspraak' bij een stap. Nu alleen
+// de tromboseprofylaxe, overgetypt van een foto van een beeldscherm die de arts
+// aanleverde (29-12-2026). De regel zegt niets over 13 jaar en ouder of over
+// risicofactoren; vul dat hier niet zelf in.
+//
 // Een taak met 'bij' geldt alleen voor die situatie: 'umcg' = patient niet
 // elders bekend, 'elders' = bekend bij Treant, de Vogellanden of Revalidatie
 // Friesland. Zo staat het in de bron en zo wordt het hier gefilterd.
@@ -93,6 +98,11 @@
       'De bron zet GAS doelen en GMFM allebei onder "Altijd". Op aanwijzing van de arts geldt de GMFM alleen bij CP; zonder CP blijft alleen GAS over.',
       'De twee groepen heten in de bron "CP GMFCS". Voor een kind zonder CP zegt het document niets over de groepsgebonden testen.'
     ]
+  };
+
+  var TROMBOSE = {
+    tekst: '<13 jaar geen tromboseprofylaxe.',
+    uitleg: 'Toegevoegd door de arts; staat niet in het stroomschema. Over 13 jaar en ouder en over risicofactoren zegt deze regel niets.'
   };
 
   // De stappen in de volgorde van het schema. 'route' zegt in welke tak de stap
@@ -171,7 +181,7 @@
     },
 
     {
-      id: 'mdo_pre', naam: 'Preoperatief MDO', route: 'beide', fase: 'mdo',
+      id: 'mdo_pre', naam: 'Preoperatief MDO', route: 'beide', fase: 'mdo', afspraak: TROMBOSE,
       wanneer: 'Het preoperatief MDO wordt bij voorkeur 8-12 weken voor (chirurgische) behandeling gepland.',
       context: ['MDO met eigen behandelteam, checklist (bijlage 2) doornemen en afspraken maken wie wat doet, zowel pre als postoperatief'],
       taken: [
@@ -195,7 +205,7 @@
     },
 
     {
-      id: 'opname', naam: 'Opname UMCG', route: 'beide', fase: 'opname',
+      id: 'opname', naam: 'Opname UMCG', route: 'beide', fase: 'opname', afspraak: TROMBOSE,
       context: ['De taken van paramedici en verpleegkundigen tijdens de klinische fase staan beschreven in bijlage 3'],
       taken: [
         { id: 'consult', tekst: 'Paramedici UMCG worden in consult gevraagd door de zaalarts Orthopedie, conform MDO behandelplan brief' },

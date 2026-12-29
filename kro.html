@@ -310,6 +310,7 @@
         <div class="kro-uitleg" id="kroWanneer"></div>
         <div class="kro-keuzes" id="kroTaken"></div>
         <div id="kroKlinLijst"></div>
+        <div class="kro-let" id="kroAfspraak" hidden></div>
         <div class="kro-noot" id="kroStapNoot" hidden></div>
         <div class="kro-uitleg" id="kroHierna"></div>
       </section>
@@ -585,6 +586,9 @@
       el('kroKlinLijst').innerHTML = '';
     }
 
+    el('kroAfspraak').hidden = !stap.afspraak;
+    el('kroAfspraak').innerHTML = stap.afspraak ? afspraakHtml(stap.afspraak) : '';
+
     el('kroStapNoot').hidden = !stap.noot;
     if (stap.noot) {
       el('kroStapNoot').innerHTML = '<strong>In de bron:</strong> ' + esc(stap.noot);
@@ -596,6 +600,11 @@
       : '';
 
     el('kroEpic').value = maakNuTekst(stap, waar, taken, klin);
+  }
+
+  // Een afspraak die niet uit het stroomschema komt; staat er daarom apart bij.
+  function afspraakHtml(a) {
+    return '<strong>' + esc(a.tekst) + '</strong><br>' + esc(a.uitleg);
   }
 
   function maakNuTekst(stap, waar, taken, klin) {
@@ -822,6 +831,7 @@
         h += '<div class="kro-lijst">' +
           regels.map(function (r) { return '<div>' + esc(r) + '</div>'; }).join('') + '</div>';
       }
+      if (s.afspraak) h += '<div class="kro-let">' + afspraakHtml(s.afspraak) + '</div>';
       if (s.noot) h += '<div class="kro-noot"><strong>In de bron:</strong> ' + esc(s.noot) + '</div>';
       return h + '</div>';
     }).join('');
