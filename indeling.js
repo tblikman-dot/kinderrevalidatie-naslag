@@ -116,10 +116,12 @@ const DEFAULT_CATS = [
       { label: '🧭 KRO-spreekuur — wat moet ik nu regelen?', url: 'kro.html' },
       { label: '📋 MDO-notitie voor Epic — aankruisen en plakken', url: 'mdo-notitie.html' },
     ] },
-  { id: 'opleiden', label: 'Opleiden & feedback', scope: 'Begeleiden van aios en co-assistenten: coaching, feedback, opleidingsklimaat',
+  { id: 'opleiden', label: 'Opleiden & feedback', scope: 'Supervisie van PA, aios en co-assistenten: beoordelen, coaching, feedback, opleidingsklimaat',
     zoekwoorden: 'opleiden opleider supervisie supervisor aios co-assistent coassistent student feedback coaching coachen in the moment over time KPB korte praktijkbeoordeling beoordelen begeleiden leerstand examenstand tip top spiegelpoli kijkopdracht learning conversation vaste volgorde opleidingsklimaat leerklimaat psychologische veiligheid veilig not judged bevlogenheid burn-out SPEED D-RECT instrueren ondersteunen delegeren situationeel leidinggeven remediering niet pluis zorgen COC Leerhuis TOTR feed forward rolmodel',
     directLinks: [
       { label: '🎓 Feedback en coaching — beslisboom en checklist', url: 'feedback.html', kort: 'Feedback en coaching', icoon: '🎓', groep: 'opleiden' },
+      { label: '📋 KPB supervisie geven — waar beoordeel ik de PA op?', url: 'kpb-supervisie.html', kort: 'KPB supervisie (PA)', icoon: '📋', groep: 'opleiden',
+        zoek: 'kpb korte praktijkbeoordeling supervisie geven pa physician assistant student-pa aios beoordelen beoordeling formulier sepa epa niveau 5 bekwaamheid bejegening coachende houding' },
     ] },
   { id: 'appzelf', label: 'De app zelf onderhouden', scope: "Claude Code-commando's en werkafspraken",
     zoekwoorden: 'claude code commando slash command init plan clear compact rewind diff resume model help CLAUDE.md projectcontext sessie geheugen samenvatten terugdraaien wijzigingen tonen hervatten model wisselen service worker cache versie ophogen sw.js app.js zoekwoorden tests alles.sh github repo commit push ontwikkelen onderhoud werkafspraken bron vermelden geen patientgegevens',

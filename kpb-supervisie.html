@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>KPB supervisie geven</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbfbfd">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KR Naslag">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background: var(--papier); }
+  .ks-wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+  .ks-kop { font-size: 1.45rem; margin: 0 0 6px; }
+  .ks-intro { font-size: 14px; color: var(--muted); line-height: 1.55; margin: 0 0 18px; }
+  .ks-wrap h2 { font-size: 1.08rem; margin: 24px 0 9px; }
+  .ks-kaart { background: var(--paneel); border: 1px solid var(--lijn); border-radius: 16px; padding: 4px 16px; }
+
+  .ks-punten { list-style: none; margin: 0; padding: 0; counter-reset: punt; }
+  .ks-punten li { counter-increment: punt; position: relative; padding: 11px 0 11px 38px; line-height: 1.45; }
+  .ks-punten li + li, .ks-rij + .ks-rij { border-top: 1px solid var(--lijn); }
+  .ks-punten li::before {
+    content: counter(punt); position: absolute; left: 0; top: 11px;
+    width: 25px; height: 25px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--accent-zacht); color: var(--accent); font-size: 13px; font-weight: 700;
+  }
+  .ks-punten b { display: block; font-size: 15.5px; font-weight: 600; }
+  .ks-punten span { display: block; font-size: 13.5px; color: var(--muted); }
+
+  .ks-rij { display: flex; gap: 14px; padding: 10px 0; font-size: 14px; line-height: 1.45; }
+  .ks-rij b { flex: 0 0 98px; font-weight: 600; }
+  .ks-noot { font-size: 13px; line-height: 1.55; color: var(--muted); margin: 10px 2px 0; }
+</style>
+</head>
+<body>
+<div class="offline-balk">Geen internet — deze pagina werkt gewoon door.</div>
+
+<header class="topbar">
+  <div class="topbar-title">KPB supervisie geven</div>
+</header>
+
+<div class="ks-wrap">
+  <h1 class="ks-kop">KPB: supervisie geven</h1>
+  <p class="ks-intro">
+    De PA superviseert een PA in opleiding. Jij kijkt mee en beoordeelt
+    <strong>hoe de PA superviseert</strong>, op deze zes punten.
+  </p>
+
+  <h2>Waar beoordeel je op?</h2>
+  <div class="ks-kaart">
+    <ol class="ks-punten">
+      <li><b>Passende bejegening</b><span>Respectvol, veilig leerklimaat, afgestemd op ervaring, niveau en leerbehoefte.</span></li>
+      <li><b>Concrete en goede feedback geven</b><span>Specifiek, op waarneembaar gedrag, tijdig en gericht op verbetering. Met concrete leeracties.</span></li>
+      <li><b>Inhoudelijke feedback</b><span>Juist en volledig over anamnese, onderzoek, klinisch redeneren en beleid.</span></li>
+      <li><b>Structuur en voorbereiding</b><span>Supervisie voorbereid, heldere opzet, doel bepaald.</span></li>
+      <li><b>Communicatie</b><span>Helder en afgestemd. Luistert actief, vraagt door, vat samen.</span></li>
+      <li><b>Coachende houding</b><span>Stimuleert eigen inbreng en reflectie, stelt open vragen, geeft ruimte passend bij het niveau.</span></li>
+    </ol>
+  </div>
+
+  <h2>Wat vul je per punt in?</h2>
+  <div class="ks-kaart">
+    <div class="ks-rij"><b>In woorden</b><span>Wat gaat goed? Wat kan beter?</span></div>
+    <div class="ks-rij"><b>Score</b><span>Onvoldoende (beneden niveau), voldoende (verwacht niveau), goed (boven niveau) of n.v.t.</span></div>
+  </div>
+
+  <h2>Eindbeoordeling</h2>
+  <div class="ks-kaart">
+    <div class="ks-rij"><b>Onvoldoende</b><span>Eén van de onderdelen is onvoldoende.</span></div>
+    <div class="ks-rij"><b>Voldoende</b><span>Alle onderdelen zijn voldoende.</span></div>
+    <div class="ks-rij"><b>Goed</b><span>Alle beoordeelde onderdelen zijn goed.</span></div>
+  </div>
+  <p class="ks-noot">Een mix van voldoende en goed staat niet in het formulier beschreven.</p>
+
+  <h2>Niveau</h2>
+  <div class="ks-kaart">
+    <div class="ks-rij"><b>SEPA niveau 5</b><span>Bewijsstuk voor de SEPA "Supervisie geven". Niveau 5 is nodig om supervisie te geven aan een student-PA op niveau 2 of 3, of aan andere professionals.</span></div>
+  </div>
+
+  <p class="ks-noot">
+    <strong>Bron:</strong> formulier "KPB algemeen", supervisie kinderrevalidatie (Word-document,
+    zonder datum). Ingekort. De beoordeling zelf vul je in op het formulier, niet hier.
+    Zie ook <a href="feedback.html">Feedback en coaching</a>.
+  </p>
+</div>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(e => console.log('SW niet geregistreerd:', e));
+  });
+}
+function offlineStatus() {
+  document.body.classList.toggle('is-offline', !navigator.onLine);
+}
+window.addEventListener('online', offlineStatus);
+window.addEventListener('offline', offlineStatus);
+offlineStatus();
+</script>
+<script src="indeling.js"></script>
+<script src="kern.js"></script>
+<script src="palet.js"></script>
+<script src="inhoud.js"></script>
+</body>
+</html>
