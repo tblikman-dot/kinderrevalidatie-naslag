@@ -23,6 +23,7 @@
   .cn-rij + .cn-rij { border-top: 1px solid var(--lijn); }
   .cn-rij b { flex: 0 0 104px; font-weight: 600; }
   .cn-dag b { flex: 1; font-size: 16px; }
+  .cn-dag small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
   .cn-dag.voorbij { opacity: 0.5; }
   .cn-merk { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-zacht); border-radius: 999px; padding: 3px 10px; }
   .cn-tekst { font-size: 14.5px; line-height: 1.5; padding: 10px 0; }
@@ -44,10 +45,12 @@
 
   <h2>Data in 2027</h2>
   <div class="cn-kaart" id="cnDagen">
-    <div class="cn-rij cn-dag" data-dag="2027-03-23"><b>Dinsdag 23 maart</b></div>
-    <div class="cn-rij cn-dag" data-dag="2027-10-05"><b>Dinsdag 5 oktober</b></div>
-    <div class="cn-rij cn-dag" data-dag="2027-11-02"><b>Dinsdag 2 november</b></div>
+    <div class="cn-rij cn-dag" data-dag="2027-03-23"><b>Dinsdag 23 maart<small>Aanmelden vóór 9 februari</small></b></div>
+    <div class="cn-rij cn-dag" data-dag="2027-10-05"><b>Dinsdag 5 oktober<small>Aanmelden vóór 24 augustus</small></b></div>
+    <div class="cn-rij cn-dag" data-dag="2027-11-02"><b>Dinsdag 2 november<small>Aanmelden vóór 21 september</small></b></div>
   </div>
+
+  <p class="cn-noot">De aanmelddatum is een eigen geheugensteun, zes weken van tevoren. In de mail staat geen uiterste datum.</p>
 
   <h2>Indeling</h2>
   <div class="cn-kaart">
