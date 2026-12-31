@@ -27,6 +27,8 @@
   .cn-dag.voorbij { opacity: 0.5; }
   .cn-merk { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-zacht); border-radius: 999px; padding: 3px 10px; }
   .cn-tekst { font-size: 14.5px; line-height: 1.5; padding: 10px 0; }
+  .cn-punten { margin: 0; padding: 10px 0 10px 18px; font-size: 14.5px; line-height: 1.5; }
+  .cn-punten li + li { margin-top: 7px; }
   .cn-knoppen { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 12px; }
   .cn-knop { border: 1px solid var(--accent); background: var(--paneel); color: var(--accent); border-radius: 999px; padding: 9px 15px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
   .cn-noot { font-size: 13px; line-height: 1.55; color: var(--muted); margin: 10px 2px 0; }
@@ -42,6 +44,19 @@
 <div class="cn-wrap">
   <h1 class="cn-kop">Consulentspreekuur kinderneurologie</h1>
   <p class="cn-intro">Op Beatrixoord, met een kinderneuroloog erbij. Drie dagdelen in 2027, drie kinderen per keer.</p>
+
+  <h2>Voor welk kind?</h2>
+  <div class="cn-kaart">
+    <ul class="cn-punten">
+      <li>Je twijfelt aan het neurologische beeld.</li>
+      <li>Je vraagt je af of er verder gekeken moet worden naar een genetische oorzaak van CP.</li>
+      <li>Een kind met een ontwikkelingsachterstand bij wie je toch neurologische afwijkingen ziet.</li>
+    </ul>
+  </div>
+  <p class="cn-noot">
+    De vraag komt van de revalidatiearts. Soms verwijs je direct; soms is samen een keer zien
+    prettig, leerzaam en laagdrempelig. Dit zijn voorbeelden, geen vaste criteria.
+  </p>
 
   <h2>Data in 2027</h2>
   <div class="cn-kaart" id="cnDagen">
@@ -76,7 +91,7 @@
     spreekuurtype en de dbc. Welke kinderneuroloog er in oktober en november is, volgt nog.
   </p>
   <p class="cn-noot">
-    <strong>Bron:</strong> interne mail, overgetypt van een foto. Namen staan hier niet, omdat
+    <strong>Bron:</strong> interne mails van 30 en 31 december 2026, overgenomen van foto’s; "voor welk kind" is ingekort. Namen staan hier niet, omdat
     deze pagina openbaar is.
   </p>
 </div>

@@ -115,7 +115,7 @@ const DEFAULT_CATS = [
     zoekwoorden: 'mdo multidisciplinair overleg notitie epic dossier nabehandeling spreekkamer behandelaren ET FT logopedie psychologie regio kro kinderrevalidatie orthopedie spreekuur stroomschema klinimetrie',
     directLinks: [
       { label: '🧠 Consulentspreekuur kinderneurologie — data 2027 en aanmelden', url: 'consulent-neurologie.html', kort: 'Spreekuur kinderneurologie', icoon: '🧠', groep: 'zenuw',
-        zoek: 'consulentspreekuur consulent kinderneuroloog kinderneurologie neurologie neuroloog spreekuur Beatrixoord data 2027 maart oktober november aanmelden order CVR Kind Intake arts' },
+        zoek: 'consulentspreekuur consulent kinderneuroloog kinderneurologie neurologie neuroloog spreekuur Beatrixoord data 2027 maart oktober november aanmelden order CVR Kind Intake arts twijfel neurologisch beeld genetische oorzaak genetica CP ontwikkelingsachterstand verwijzen' },
       { label: '🧭 KRO-spreekuur — wat moet ik nu regelen?', url: 'kro.html' },
       { label: '📋 MDO-notitie voor Epic — aankruisen en plakken', url: 'mdo-notitie.html' },
     ] },
