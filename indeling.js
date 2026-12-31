@@ -111,9 +111,11 @@ const DEFAULT_CATS = [
         zoek: 'mdo notitie epic dossier beleid nabehandeling spreekkamer WGBO akkoord gips orthese voorziening mobiliseren onbelast partieel buiklig statafel langzit hydrotherapie dietetiek slikfunctie klinische poliklinische revalidatiebehandeling eerste lijn CP register' },
     ] },
   { id: 'transitie', label: 'Transitie naar volwassenenzorg', scope: '' },
-  { id: 'mdo', label: 'Multidisciplinaire samenwerking', scope: 'ICF-model, MDO rondom een operatie',
+  { id: 'mdo', label: 'Multidisciplinaire samenwerking', scope: 'ICF-model, MDO rondom een operatie, consulentspreekuur kinderneurologie',
     zoekwoorden: 'mdo multidisciplinair overleg notitie epic dossier nabehandeling spreekkamer behandelaren ET FT logopedie psychologie regio kro kinderrevalidatie orthopedie spreekuur stroomschema klinimetrie',
     directLinks: [
+      { label: '🧠 Consulentspreekuur kinderneurologie — data 2027 en aanmelden', url: 'consulent-neurologie.html', kort: 'Spreekuur kinderneurologie', icoon: '🧠', groep: 'zenuw',
+        zoek: 'consulentspreekuur consulent kinderneuroloog kinderneurologie neurologie neuroloog spreekuur Beatrixoord data 2027 maart oktober november aanmelden order CVR Kind Intake arts' },
       { label: '🧭 KRO-spreekuur — wat moet ik nu regelen?', url: 'kro.html' },
       { label: '📋 MDO-notitie voor Epic — aankruisen en plakken', url: 'mdo-notitie.html' },
     ] },

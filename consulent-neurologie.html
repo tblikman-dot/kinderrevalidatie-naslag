@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Consulentspreekuur kinderneurologie</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbfbfd">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KR Naslag">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background: var(--papier); }
+  .cn-wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+  .cn-kop { font-size: 1.45rem; margin: 0 0 6px; }
+  .cn-intro { font-size: 14px; color: var(--muted); line-height: 1.55; margin: 0 0 18px; }
+  .cn-wrap h2 { font-size: 1.08rem; margin: 24px 0 9px; }
+  .cn-kaart { background: var(--paneel); border: 1px solid var(--lijn); border-radius: 16px; padding: 4px 16px; }
+  .cn-rij { display: flex; gap: 14px; align-items: baseline; padding: 11px 0; font-size: 14.5px; line-height: 1.45; }
+  .cn-rij + .cn-rij { border-top: 1px solid var(--lijn); }
+  .cn-rij b { flex: 0 0 104px; font-weight: 600; }
+  .cn-dag b { flex: 1; font-size: 16px; }
+  .cn-dag.voorbij { opacity: 0.5; }
+  .cn-merk { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-zacht); border-radius: 999px; padding: 3px 10px; }
+  .cn-tekst { font-size: 14.5px; line-height: 1.5; padding: 10px 0; }
+  .cn-knoppen { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 12px; }
+  .cn-knop { border: 1px solid var(--accent); background: var(--paneel); color: var(--accent); border-radius: 999px; padding: 9px 15px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+  .cn-noot { font-size: 13px; line-height: 1.55; color: var(--muted); margin: 10px 2px 0; }
+</style>
+</head>
+<body>
+<div class="offline-balk">Geen internet — deze pagina werkt gewoon door.</div>
+
+<header class="topbar">
+  <div class="topbar-title">Consulentspreekuur</div>
+</header>
+
+<div class="cn-wrap">
+  <h1 class="cn-kop">Consulentspreekuur kinderneurologie</h1>
+  <p class="cn-intro">Op Beatrixoord, met een kinderneuroloog erbij. Drie dagdelen in 2027, drie kinderen per keer.</p>
+
+  <h2>Data in 2027</h2>
+  <div class="cn-kaart" id="cnDagen">
+    <div class="cn-rij cn-dag" data-dag="2027-03-23"><b>Dinsdag 23 maart</b></div>
+    <div class="cn-rij cn-dag" data-dag="2027-10-05"><b>Dinsdag 5 oktober</b></div>
+    <div class="cn-rij cn-dag" data-dag="2027-11-02"><b>Dinsdag 2 november</b></div>
+  </div>
+
+  <h2>Indeling</h2>
+  <div class="cn-kaart">
+    <div class="cn-rij"><b>9:00 - 9:15</b><span>Voorbespreking</span></div>
+    <div class="cn-rij"><b>9:15 - 10:00</b><span>Kind 1</span></div>
+    <div class="cn-rij"><b>10:00 - 10:45</b><span>Kind 2</span></div>
+    <div class="cn-rij"><b>10:45 - 11:30</b><span>Kind 3</span></div>
+  </div>
+
+  <h2>Een kind aanmelden</h2>
+  <div class="cn-kaart">
+    <div class="cn-rij"><b>Wie</b><span>De revalidatiearts</span></div>
+    <div class="cn-rij"><b>Order</b><span>CVR Kind Intake arts</span></div>
+    <div class="cn-rij"><b>Zet erin</b><span>Inplannen op consulentspreekuur kinderneurologie, met de periode: maart of okt/nov 2027.</span></div>
+    <div class="cn-knoppen">
+      <button class="cn-knop" type="button" data-tekst="Inplannen op consulentspreekuur kinderneurologie. Maart 2027.">Kopieer voor maart</button>
+      <button class="cn-knop" type="button" data-tekst="Inplannen op consulentspreekuur kinderneurologie. Okt/nov 2027.">Kopieer voor okt/nov</button>
+    </div>
+  </div>
+
+  <p class="cn-noot">
+    <strong>Stand 30 december 2026.</strong> In de mail werd nog om akkoord gevraagd op het
+    spreekuurtype en de dbc. Welke kinderneuroloog er in oktober en november is, volgt nog.
+  </p>
+  <p class="cn-noot">
+    <strong>Bron:</strong> interne mail, overgetypt van een foto. Namen staan hier niet, omdat
+    deze pagina openbaar is.
+  </p>
+</div>
+
+<script>
+(function () {
+  // Voorbije dagen vervagen; de eerstvolgende krijgt een merkje.
+  var nu = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+  var vandaag = nu.getFullYear() + '-' + p(nu.getMonth() + 1) + '-' + p(nu.getDate());
+  var gevonden = false;
+  document.querySelectorAll('.cn-dag').forEach(function (d) {
+    if (d.dataset.dag < vandaag) { d.classList.add('voorbij'); return; }
+    if (gevonden) return;
+    gevonden = true;
+    d.insertAdjacentHTML('beforeend', '<span class="cn-merk">' + (d.dataset.dag === vandaag ? 'Vandaag' : 'Eerstvolgende') + '</span>');
+  });
+
+  document.querySelectorAll('.cn-knop').forEach(function (k) {
+    var naam = k.textContent;
+    function meld(t) { k.textContent = t; setTimeout(function () { k.textContent = naam; }, 2000); }
+    k.addEventListener('click', function () {
+      if (!navigator.clipboard) { meld('Kopiëren lukte niet'); return; }
+      navigator.clipboard.writeText(k.dataset.tekst).then(
+        function () { meld('Gekopieerd'); }, function () { meld('Kopiëren lukte niet'); });
+    });
+  });
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(e => console.log('SW niet geregistreerd:', e));
+  });
+}
+function offlineStatus() {
+  document.body.classList.toggle('is-offline', !navigator.onLine);
+}
+window.addEventListener('online', offlineStatus);
+window.addEventListener('offline', offlineStatus);
+offlineStatus();
+</script>
+<script src="indeling.js"></script>
+<script src="kern.js"></script>
+<script src="palet.js"></script>
+<script src="inhoud.js"></script>
+</body>
+</html>
