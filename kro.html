@@ -221,6 +221,11 @@
   }
   .kro-lijst { font-family: system-ui, sans-serif; font-size: 13px; line-height: 1.6; margin: 4px 0; }
   .kro-lijst div { padding: 2px 0; }
+  .kro-ritme { margin: 10px 0 0; font-family: system-ui, sans-serif; }
+  .kro-ritmenaam { font-size: 13px; color: var(--muted); margin: 0 0 5px; }
+  .kro-ritmevakken { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .kro-ritmevakken span { text-align: center; font-size: 13.5px; font-weight: 700; padding: 10px 4px; border-radius: 9px; background: var(--accent-zacht); color: var(--accent); }
+  .kro-ritmevakken span.cp { background: var(--accent); color: #fff; }
   .kro-punten { font-family: system-ui, sans-serif; font-size: 13.5px; line-height: 1.55; margin: 6px 0 0; padding-left: 20px; }
   .kro-punten li { padding: 4px 0; }
   #kroVraagMail a { color: var(--accent); font-weight: 700; overflow-wrap: anywhere; }
@@ -334,6 +339,13 @@
 
   <!-- ===================== PLANNING ===================== -->
   <div id="kroVlakPlan" hidden>
+    <section class="kro-kaart" id="kroRitme">
+      <h2>Maandritme: KRO en CP-team</h2>
+      <p class="kro-uitleg" id="kroRitmeKort"></p>
+      <div id="kroRitmeRijen"></div>
+      <ul class="kro-punten" id="kroRitmePunten"></ul>
+      <div class="kro-noot" id="kroRitmeNoot"></div>
+    </section>
     <section class="kro-kaart">
       <h2>Planning</h2>
       <p class="kro-uitleg">
@@ -896,6 +908,21 @@
     el('kroDatumOk').value = ''; el('kroDatumMdo').value = ''; el('kroDatumKlin').value = '';
     tekenPlan();
   });
+
+  // ---------- maandritme ----------
+
+  (function tekenRitme() {
+    var R = D.maandritme;
+    el('kroRitmeKort').textContent = R.kort;
+    el('kroRitmeRijen').innerHTML = R.maanden.map(function (m) {
+      return '<div class="kro-ritme"><div class="kro-ritmenaam">' + esc(m.naam) + '</div><div class="kro-ritmevakken">' +
+        m.vakken.map(function (v) {
+          return '<span class="' + (v === 'CP-team' ? 'cp' : '') + '">' + esc(v) + '</span>';
+        }).join('') + '</div></div>';
+    }).join('');
+    el('kroRitmePunten').innerHTML = R.punten.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    el('kroRitmeNoot').textContent = R.noot;
+  })();
 
   // ---------- aanvragen ----------
 

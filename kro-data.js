@@ -249,6 +249,22 @@
     }
   ];
 
+  // Maandritme van KRO en CP-team, aangeleverd door de arts op 31-12-2026; staat
+  // niet in het stroomschema. In welke maand het CP-team valt en in welke weken
+  // de andere twee KRO's zijn, stond er niet bij: niet zelf invullen.
+  var MAANDRITME = {
+    kort: 'In drie maanden is de derde week twee keer KRO en één keer CP-team.',
+    maanden: [
+      { naam: '2 van de 3 maanden: 3x KRO', vakken: ['KRO', 'KRO', 'KRO'] },
+      { naam: '1 van de 3 maanden: 2x KRO en 1x CP-team', vakken: ['KRO', 'KRO', 'CP-team'] }
+    ],
+    punten: [
+      'Vroeger was het CP-team elke maand, in de derde week. Nu is dat 1x per 3 maanden.',
+      'Waarom: de wachtlijst voor het KRO werd steeds te lang, en orthopedie en revalidatie waren voor de CP-teams toch al uitgepland.'
+    ],
+    noot: 'Stand 31 december 2026. In het bericht werd nog om akkoord gevraagd. Welke maanden het CP-team heeft en in welke weken de andere KRO’s vallen, staat er niet in.'
+  };
+
   // Werkafspraak over aanvragen, aangeleverd door de arts als tekst op 29-12-2026;
   // staat niet in het stroomschema. In het bericht staan namen van medewerkers;
   // die zijn weggelaten omdat deze pagina openbaar is.
@@ -315,6 +331,7 @@
     stappen: STAPPEN,
     termijnen: TERMIJNEN,
     aanvragen: AANVRAGEN,
+    maandritme: MAANDRITME,
     // Let op bij het label: het zegt iets over het EERSTE consult, niet over de
     // stap waar het achter staat. Zonder "bij het 1e consult" erin leest
     // "KRO 2e consult: indicatie gesteld (indicatie nog niet gesteld)" als een

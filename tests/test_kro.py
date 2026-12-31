@@ -120,6 +120,12 @@ with sync_playwright() as p:
     def kies(naam, v): pg.check('input[name="%s"][value="%s"]' % (naam, v)); pg.wait_for_timeout(250)
     def taken(): return pg.inner_text("#kroTaken")
 
+    # ---------- maandritme KRO en CP-team ----------
+    pg.click("#kroTabPlan"); pg.wait_for_timeout(200)
+    vakken = pg.locator("#kroRitmeRijen span").all_inner_texts()
+    check("maandritme: 3x KRO, en 2x KRO met 1x CP-team",
+          vakken == ["KRO", "KRO", "KRO", "KRO", "KRO", "CP-team"], "| " + str(vakken))
+
     # ---------- aanvragen: werkafspraak, zonder namen ----------
     pg.click("#kroTabVraag"); pg.wait_for_timeout(200)
     vraag = pg.inner_text("#kroVlakVraag")
